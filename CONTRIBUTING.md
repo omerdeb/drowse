@@ -10,6 +10,10 @@ Thanks for wanting to help. This page covers how work gets filed, built and
 reviewed here. Please read our [Code of Conduct](./CODE_OF_CONDUCT.md) before
 contributing.
 
+## Before You Contribute to Zen Browser Lite (Star Requirement)
+
+Pull requests in this repository target the `main` branch. Before opening an external pull request, please **star this repository** on GitHub. External pull requests are automatically verified by [`.github/workflows/star-check.yml`](.github/workflows/star-check.yml) (`star-check`).
+
 ## Reporting something
 
 - **A bug** goes in [Issues](https://github.com/zen-browser/desktop/issues/new/choose).
