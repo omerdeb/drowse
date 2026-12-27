@@ -10,6 +10,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest import mock
 import xml.etree.ElementTree as ET
 
 SCRIPTS_DIR = Path(__file__).resolve().parents[1]
@@ -106,6 +107,32 @@ class ZenLiteMarReleaseTests(unittest.TestCase):
             tampered_mar.write_bytes(b"TAMPERED-BYTES")
             with self.assertRaises(ValueError):
                 mar_release.verify_site_manifests(out_site_dir, records, channel="release")
+
+    def test_signing_database_never_asks_for_a_password(self) -> None:
+        # signmar reads a password only from a terminal; in CI it then cannot find the private key.
+        asked: list[list[str]] = []
+
+        def record(cmd, env=None):
+            asked.append([str(part) for part in cmd])
+            return ""
+
+        secrets = {
+            "ZEN_SIGNING_CERT_PEM_BASE64": "Y2VydA==",
+            "ZEN_SIGNING_PRIVATE_KEY_PEM_BASE64": "a2V5",
+            "ZEN_MAR_SIGNING_PASSWORD": "secret",
+        }
+        with tempfile.TemporaryDirectory() as tmp_str:
+            signmar = Path(tmp_str) / "signmar"
+            public_key = Path(tmp_str) / "public_key.der"
+            signmar.touch()
+            public_key.touch()
+            with mock.patch.dict("os.environ", secrets), mock.patch.object(mar_release, "run_cmd", record):
+                mar_release.sign_and_verify_mars([], signmar, public_key, "release")
+
+        create = next(cmd for cmd in asked if cmd[:2] == ["certutil", "-N"] and cmd[3].endswith("nss_sign"))
+        self.assertIn("--empty-password", create)
+        load = next(cmd for cmd in asked if cmd[0] == "pk12util")
+        self.assertEqual(load[load.index("-K") + 1], "")
 
 
 if __name__ == "__main__":

@@ -143,7 +143,10 @@ def sign_and_verify_mars(
         empty_pw = tmp / "empty_pw.txt"
         empty_pw.write_text("", encoding="utf-8")
 
-        run_cmd(["certutil", "-N", "-d", str(nss_sign), "-f", str(pw_file)])
+        # signmar asks for the password of the database on the terminal, and CI has none: it then says
+        # "Could not find private key". So the database has no password. It lives in a 0700 folder, next to the
+        # key itself, and is gone after signing.
+        run_cmd(["certutil", "-N", "-d", str(nss_sign), "--empty-password"])
         run_cmd(
             [
                 "openssl",
@@ -170,8 +173,8 @@ def sign_and_verify_mars(
                 str(nss_sign),
                 "-w",
                 str(pw_file),
-                "-k",
-                str(pw_file),
+                "-K",
+                "",
             ]
         )
 
