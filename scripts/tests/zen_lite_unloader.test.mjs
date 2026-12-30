@@ -15,7 +15,7 @@ let serial = 0;
 
 async function fixture(t, { zenService, procInfo, os } = {}) {
   t.mock.method(Date, "now", () => now);
-  let now = 1_000, callback, quit;
+  let now = 1_000, callback, quit, idle;
   const prefs = new Map([["zenlite.unloader.after-seconds", 10]]);
   const windows = [];
   const calls = [];
@@ -38,6 +38,12 @@ async function fixture(t, { zenService, procInfo, os } = {}) {
     ...(procInfo ? { ChromeUtils: { requestProcInfo: procInfo } } : {}),
     Cc: {
       "@mozilla.org/timer;1": { createInstance: () => timer },
+      "@mozilla.org/widget/useridleservice;1": {
+        getService: () => ({
+          addIdleObserver(observer, seconds) { idle = { observer, seconds }; },
+          removeIdleObserver() { idle = null; },
+        }),
+      },
       "@mozilla.org/memory-reporter-manager;1": {
         getService: () => ({
           minimizeMemoryUsage(cb) {
@@ -90,6 +96,7 @@ async function fixture(t, { zenService, procInfo, os } = {}) {
       callback = null;
       return fn();
     },
+    idle: () => idle,
     hasTimer: () => !!callback,
     quit: () => quit(),
   };
@@ -413,4 +420,19 @@ test("sleepNow ignores idle time and the timer switch, but not the protections",
   assert.deepEqual(f.calls, ["flush:fresh", "discard:fresh"]);
   assert.deepEqual(f.ZenLiteTabUnloader.countTabs(), { awake: 2, asleep: 1 });
   assert.equal(f.hasTimer(), true);
+});
+
+test("compacts memory when the user walks away, not when they return", async t => {
+  const f = await fixture(t);
+  const { observer, seconds } = f.idle();
+  assert.equal(seconds, 60);
+  observer.observe(null, "active");
+  assert.equal(f.minimizeCalls.length, 0);
+  observer.observe(null, "idle");
+  assert.equal(f.minimizeCalls.length, 1);
+  f.prefs.set("zenlite.unloader.minimize-memory", false);
+  observer.observe(null, "idle");
+  assert.equal(f.minimizeCalls.length, 1);
+  f.quit();
+  assert.equal(f.idle(), null);
 });

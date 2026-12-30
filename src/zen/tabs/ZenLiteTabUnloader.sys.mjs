@@ -554,15 +554,37 @@ function schedule() {
   );
 }
 
+/** Compacting takes about half a second, so it waits until nobody is at the keyboard. */
+const idleObserver = {
+  observe(_subject, topic) {
+    if (
+      topic === "idle" &&
+      !stopped &&
+      prefBool("enabled", true) &&
+      prefBool("minimize-memory", true)
+    ) {
+      hasMinimized = true;
+      lastMinimizeAt = Date.now();
+      triggerMemoryCompaction();
+    }
+  },
+};
+
 export const ZenLiteTabUnloader = {
   init() {
     if (initialized || stopped) {
       return;
     }
     initialized = true;
+    const idleService = Cc["@mozilla.org/widget/useridleservice;1"]?.getService(
+      Ci.nsIUserIdleService
+    );
+    const idleSeconds = prefInt("minimize-idle-seconds", 60, 10);
+    idleService?.addIdleObserver(idleObserver, idleSeconds);
     Services.obs.addObserver(function onQuit() {
       stopped = true;
       timer?.cancel();
+      idleService?.removeIdleObserver(idleObserver, idleSeconds);
       try {
         Services.obs.removeObserver(onQuit, "quit-application-granted");
       } catch {}

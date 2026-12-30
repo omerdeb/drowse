@@ -56,6 +56,14 @@
 - name: zenlite.unloader.minimize-cooldown-seconds
   value: 120
 
+# Compact memory once after this long without any input.
+- name: zenlite.unloader.minimize-idle-seconds
+  value: 60
+
+# Firefox's heap-bug sampler. Off saves about 14 MiB with 16 tabs (scripts/bench_memory_compare.py).
+- name: memory.phc.enabled
+  value: false
+
 # --- Firefox low-memory unloader ---------------------------------------------
 - name: browser.tabs.unloadOnLowMemory
   value: true
