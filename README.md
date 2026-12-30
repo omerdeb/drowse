@@ -14,13 +14,13 @@
 
 > **Independent, unofficial fork.** Not affiliated with, endorsed by, or sponsored by the Zen Browser team or Mozilla. Drowse was called "Zen Browser Lite" until December 2026; it now has its own name and logo.
 
-[![Website](https://img.shields.io/badge/website-drowse--browser.vercel.app-103F24)](https://drowse-browser.vercel.app/)
+[![Website](https://img.shields.io/badge/website-drowsebrowser.vercel.app-103F24)](https://drowsebrowser.vercel.app/)
 [![Drowse CI](https://github.com/omerdeb/drowse/actions/workflows/zen-lite-ci.yml/badge.svg)](https://github.com/omerdeb/drowse/actions/workflows/zen-lite-ci.yml)
 [![Cross-Platform Builds](https://github.com/omerdeb/drowse/actions/workflows/zen-lite-release.yml/badge.svg)](https://github.com/omerdeb/drowse/actions/workflows/zen-lite-release.yml)
 [![Latest Release](https://raw.githubusercontent.com/omerdeb/omerdeb/output/drowse-release.svg)](https://github.com/omerdeb/drowse/releases/latest)
 [![Downloads](https://raw.githubusercontent.com/omerdeb/omerdeb/output/drowse-downloads.svg)](https://github.com/omerdeb/drowse/releases)
 
-Live website & downloads: **[drowse-browser.vercel.app](https://drowse-browser.vercel.app/)**
+Live website & downloads: **[drowsebrowser.vercel.app](https://drowsebrowser.vercel.app/)**
 
 </div>
 

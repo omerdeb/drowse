@@ -11,7 +11,7 @@
 !define BrandFullNameInternal "Drowse Twilight"
 !define BrandFullName         "Drowse Twilight"
 !define CompanyName           "Drowse contributors"
-!define URLInfoAbout          "https://drowse-browser.vercel.app"
+!define URLInfoAbout          "https://drowsebrowser.vercel.app"
 !define URLUpdateInfo         "https://github.com/omerdeb/drowse/releases"
 !define HelpLink              "https://github.com/omerdeb/drowse/issues"
 
