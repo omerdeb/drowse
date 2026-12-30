@@ -2,7 +2,13 @@
 # This Source Code Form is subject to the terms of the Mozilla Public
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
-"""Reproducible Linux PSS/RSS comparison: Stock Zen defaults vs Drowse."""
+"""Reproducible browser memory measurement (Linux: PSS + swap, Windows: USS + commit).
+
+Without --single, one binary runs twice: once with Zen's stock values for the prefs
+Drowse changes, once with its own defaults. With --single LABEL the binary runs with
+its own defaults (plus any --pref), so two different browsers can be compared.
+Windows needs psutil.
+"""
 
 from __future__ import annotations
 
@@ -175,12 +181,51 @@ def collect_descendant_pids(root_pid: int) -> list[int]:
     return result
 
 
-def measure_tree_memory(root_pid: int) -> dict[str, float | int]:
+def process_kind(argv: list[str]) -> str:
+    """Gecko passes the child process type as the last argument."""
+    if "-contentproc" not in argv:
+        return "parent"
+    return argv[-1] if argv[-1].isalpha() else "other"
+
+
+def measure_tree_memory_psutil(root_pid: int) -> dict:
+    import psutil
+
+    root = psutil.Process(root_pid)
+    uss = rss = commit = counted = 0
+    kinds: dict[str, float] = defaultdict(float)
+    for proc in [root, *root.children(recursive=True)]:
+        try:
+            info = proc.memory_full_info()
+            kind = process_kind(proc.cmdline())
+        except (psutil.NoSuchProcess, psutil.AccessDenied):
+            continue
+        uss += info.uss
+        rss += info.rss
+        commit += info.private
+        kinds[kind] += info.uss / 1048576
+        counted += 1
+    mib = lambda n: round(n / 1048576, 1)
+    return {
+        "processes": counted,
+        "total_mb": mib(uss),
+        "pss_mb": mib(uss),
+        "swap_pss_mb": 0.0,
+        "rss_mb": mib(rss),
+        "commit_mb": mib(commit),
+        "kinds": {k: round(v, 1) for k, v in kinds.items()},
+    }
+
+
+def measure_tree_memory(root_pid: int) -> dict:
+    if sys.platform == "win32":
+        return measure_tree_memory_psutil(root_pid)
     pids = collect_descendant_pids(root_pid)
     total_pss_kb = 0
     total_swap_pss_kb = 0
     total_rss_kb = 0
     counted = 0
+    kinds: dict[str, float] = defaultdict(float)
 
     for pid in pids:
         smaps = Path(f"/proc/{pid}/smaps_rollup")
@@ -202,14 +247,39 @@ def measure_tree_memory(root_pid: int) -> dict[str, float | int]:
         total_swap_pss_kb += swap_pss_kb
         total_rss_kb += rss_kb
         counted += 1
+        try:
+            argv = Path(f"/proc/{pid}/cmdline").read_text(errors="replace").replace("\0", " ").split()
+        except (FileNotFoundError, ProcessLookupError, PermissionError):
+            argv = ["-contentproc", "?"]
+        kinds[process_kind(argv)] += (pss_kb + swap_pss_kb) / 1024.0
 
     return {
         "processes": counted,
+        "kinds": {k: round(v, 1) for k, v in kinds.items()},
         "total_mb": round((total_pss_kb + total_swap_pss_kb) / 1024.0, 1),
         "pss_mb": round(total_pss_kb / 1024.0, 1),
         "swap_pss_mb": round(total_swap_pss_kb / 1024.0, 1),
         "rss_mb": round(total_rss_kb / 1024.0, 1),
     }
+
+
+def stop_browser(proc: subprocess.Popen) -> None:
+    if sys.platform == "win32":
+        subprocess.run(
+            ["taskkill", "/T", "/F", "/PID", str(proc.pid)], capture_output=True, check=False
+        )
+        proc.wait(timeout=15)
+        return
+    for sig, timeout in ((signal.SIGTERM, 8), (signal.SIGKILL, 5)):
+        try:
+            os.killpg(proc.pid, sig)
+        except ProcessLookupError:
+            pass
+        try:
+            proc.wait(timeout=timeout)
+            return
+        except subprocess.TimeoutExpired:
+            continue
 
 
 def detect_binary(cli_value: str | None) -> Path:
@@ -238,7 +308,9 @@ def run_profile_bench(
     t_loaded: int,
     t_idle: int,
 ) -> dict:
-    with tempfile.TemporaryDirectory(prefix=f"zen-bench-{label}-") as tmp_dir:
+    with tempfile.TemporaryDirectory(
+        prefix=f"zen-bench-{label}-", ignore_cleanup_errors=True
+    ) as tmp_dir:
         prof_dir = Path(tmp_dir) / "profile"
         prof_dir.mkdir(parents=True, exist_ok=True)
         (prof_dir / "user.js").write_text(user_js_text, encoding="utf-8")
@@ -268,19 +340,7 @@ def run_profile_bench(
                 time.sleep(1.0)
             snap_idle = measure_tree_memory(proc.pid)
         finally:
-            try:
-                pgid = os.getpgid(proc.pid)
-                os.killpg(pgid, signal.SIGTERM)
-            except ProcessLookupError:
-                pass
-            try:
-                proc.wait(timeout=8)
-            except subprocess.TimeoutExpired:
-                try:
-                    os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
-                except ProcessLookupError:
-                    pass
-                proc.wait(timeout=5)
+            stop_browser(proc)
 
         return {
             "label": label,
@@ -314,11 +374,17 @@ def main() -> int:
         default=None,
         help="Optional override for zenlite.unloader.check-seconds in Lite benchmark profile",
     )
+    parser.add_argument("--single", metavar="LABEL", help="Measure one browser with its own defaults")
+    parser.add_argument("--pref", action="append", default=[], metavar="NAME=JSON", help="Extra pref for --single")
+    parser.add_argument("--repeat", type=int, default=1, help="Runs for --single (default: 1)")
+    parser.add_argument("--json-out", type=Path, help="Write the --single result here")
     args = parser.parse_args()
 
-    if not sys.platform.startswith("linux"):
-        sys.stderr.write("Error: scripts/bench_memory_compare.py requires Linux /proc/<pid>/smaps_rollup.\n")
+    if sys.platform != "win32" and not sys.platform.startswith("linux"):
+        sys.stderr.write("Error: only Linux and Windows are supported.\n")
         return 1
+    if args.pref and not args.single:
+        parser.error("--pref needs --single")
     if not (1 <= args.tabs <= 250):
         sys.stderr.write("Error: --tabs must be between 1 and 250.\n")
         return 1
@@ -343,6 +409,23 @@ def main() -> int:
         )
         opener_url = opener_srv.start()
         servers.append(opener_srv)
+
+        if args.single:
+            user_js = LITE_USER_JS
+            for item in args.pref:
+                name, _, value = item.partition("=")
+                user_js += f"user_pref({json.dumps(name)}, {json.dumps(json.loads(value))});\n"
+            runs = [
+                run_profile_bench(
+                    binary, opener_url, user_js, args.single, args.loaded_at, args.idle_at
+                )
+                for _ in range(args.repeat)
+            ]
+            result = {"label": args.single, "platform": sys.platform, "prefs": args.pref, "tabs": args.tabs, "runs": runs}
+            print(json.dumps(result, indent=2))
+            if args.json_out:
+                args.json_out.write_text(json.dumps(result), encoding="utf-8")
+            return 0
 
         stock = run_profile_bench(
             binary, opener_url, STOCK_USER_JS, "stock", args.loaded_at, args.idle_at

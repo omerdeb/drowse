@@ -1,0 +1,70 @@
+name: Memory benchmark
+
+# Measures Drowse against the official Zen build on the same runner type, and one
+# candidate pref per job, so a memory default only changes with a number behind it.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["bench/**"]
+
+permissions:
+  contents: read
+
+env:
+  ZEN_TAG: 1.25.1b
+  DROWSE_TAG: v1.25.1b-lite-202612070035
+
+jobs:
+  measure:
+    name: ${{ matrix.os }} / ${{ matrix.v.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        v:
+          - { name: zen, app: zen, prefs: "" }
+          - { name: drowse, app: drowse, prefs: "" }
+          - { name: live-3, app: drowse, prefs: "zenlite.unloader.max-live-tabs=3" }
+          - { name: live-2, app: drowse, prefs: "zenlite.unloader.max-live-tabs=2" }
+          - { name: bg-pressure, app: drowse, prefs: "dom.memory.memory_pressure_on_background=1" }
+          - { name: nursery-16m, app: drowse, prefs: "javascript.options.mem.nursery.max_kb=16384" }
+          - { name: no-phc, app: drowse, prefs: "memory.phc.enabled=false" }
+          - { name: no-gpu-process, app: drowse, prefs: "layers.gpu-process.enabled=false" }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Get the browser
+        shell: bash
+        run: |
+          if [ "${{ matrix.v.app }}" = zen ]; then
+            base="https://github.com/zen-browser/desktop/releases/download/$ZEN_TAG"
+            lin=zen.linux-x86_64.tar.xz; win=zen.installer.exe
+          else
+            base="https://github.com/omerdeb/drowse/releases/download/$DROWSE_TAG"
+            lin=zen-lite-linux-x86_64.tar.xz; win=zen-lite-win-x86_64-portable.zip
+          fi
+          mkdir app
+          if [ "$RUNNER_OS" = Windows ]; then
+            curl -fsSL -o pkg "$base/$win"; 7z x -y -oapp pkg >/dev/null; pip install -q psutil
+            bin=$(find app -name zen.exe | head -1)
+          else
+            curl -fsSL "$base/$lin" | tar -xJ -C app
+            sudo apt-get update -qq; sudo apt-get install -y -qq libgtk-3-0t64 libdbus-glib-1-2 libasound2t64 libxt6t64 >/dev/null
+            bin=$(find app -name zen -type f | head -1)
+          fi
+          echo "BIN=$bin" >> "$GITHUB_ENV"; test -n "$bin"
+      - name: Measure
+        shell: bash
+        run: |
+          args=(); for p in ${{ matrix.v.prefs }}; do args+=(--pref "$p"); done
+          python scripts/bench_memory_compare.py --binary "$BIN" --single "${{ matrix.v.name }}" "${args[@]}" --repeat 3 --json-out "result.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.os }}-${{ matrix.v.name }}
+          path: result.json
