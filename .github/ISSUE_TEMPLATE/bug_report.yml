@@ -6,7 +6,7 @@ body:
       value: |
         <p align="center">
           <a href="https://drowse-browser.vercel.app">
-            <img src="https://raw.githubusercontent.com/omerdeb/drowse/main/docs/assets/drowse-logo.svg" alt="Drowse logo" width="64" height="64">
+            <img src="https://raw.githubusercontent.com/omerdeb/drowse/main/docs/assets/drowse-logo.png" alt="Drowse logo" width="64" height="64">
           </a>
         </p>
 

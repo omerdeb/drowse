@@ -6,7 +6,7 @@
 
 <div align="center">
 
-<img src="docs/assets/drowse-logo.svg" alt="Drowse logo, a sleeping browser tab" width="140" />
+<img src="docs/assets/drowse-logo.png" alt="Drowse logo, a dormouse curled up asleep" width="140" />
 
 # Drowse
 
@@ -115,7 +115,7 @@ All three OS installers isolate `Drowse` (`MOZ_APP_REMOTINGNAME=drowse` + a sepa
 
 - **Upstream Zen Browser:** Built on [zen-browser/desktop](https://github.com/zen-browser/desktop) ([zen-browser.app](https://zen-browser.app/)) by **The Zen Browser team**, licensed under the [Mozilla Public License 2.0 (MPL-2.0)](LICENSE).
 - **Mozilla / Firefox (Gecko):** Built atop Mozilla's Firefox / Gecko platform under **MPL-2.0**.
-- **Drowse name, logo & icons:** drawn for this project by [tools/branding/build_branding.py](tools/branding/build_branding.py). No Zen or Firefox logo is used. The wordmark uses [Quicksand](https://github.com/andrew-paglinawan/QuicksandFamily) (OFL).
+- **Drowse name, logo & icons:** made for this project (the dormouse was generated with GPT Image) and built by [tools/branding/build_branding.py](tools/branding/build_branding.py). No Zen or Firefox logo is used. The wordmark uses [Quicksand](https://github.com/andrew-paglinawan/QuicksandFamily) (OFL).
 - **Trademarks (MPL-2.0 §2.3):** "Zen Browser" and "Firefox" belong to their respective owners. They appear here only to say what Drowse is based on.
 - **Names inside the code:** the binary (`zen`), the `ZenLite*` modules, the `zenlite.*` preferences and the default profile folder keep their old identifiers, so existing installs keep their profile and updates.
 - **Archive branches:** Earlier experiments in this repository are preserved at `archive/zen-browser-lite-v1` and `archive/pure-rust-experiment`.
