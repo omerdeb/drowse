@@ -188,10 +188,11 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p out-win
+          # find's order is arbitrary, and the build also writes a small zen-*.xpt_artifacts.zip.
           if [[ "${{ github.event_name }}" == "push" || "${{ inputs.include_all_locales }}" == "true" ]]; then
             npm run package
             INST_EXE=$(find dist -maxdepth 1 -type f -name '*.installer.exe' | head -n 1 || true)
-            PORTABLE_ZIP=$(find dist -maxdepth 1 -type f -name 'zen-*.zip' | head -n 1 || true)
+            PORTABLE_ZIP=$(find dist -maxdepth 1 -type f -name 'zen-*.zip' ! -name '*_artifacts.zip' -size +50M | head -n 1 || true)
             if [[ -z "$INST_EXE" || ! -s "$INST_EXE" || -z "$PORTABLE_ZIP" || ! -s "$PORTABLE_ZIP" ]]; then
               echo "Missing expected Windows package outputs in dist/" >&2
               ls -la dist || true
@@ -205,7 +206,7 @@ jobs:
             cd ..
             OBJ_DIST="engine/obj-${{ matrix.arch }}-pc-windows-msvc/dist"
             INST_EXE=$(find "$OBJ_DIST" -maxdepth 2 -type f -name '*.installer.exe' | head -n 1 || true)
-            PORTABLE_ZIP=$(find "$OBJ_DIST" -maxdepth 1 -type f -name 'zen-*.zip' | head -n 1 || true)
+            PORTABLE_ZIP=$(find "$OBJ_DIST" -maxdepth 1 -type f -name 'zen-*.zip' ! -name '*_artifacts.zip' -size +50M | head -n 1 || true)
             if [[ -z "$INST_EXE" || ! -s "$INST_EXE" || -z "$PORTABLE_ZIP" || ! -s "$PORTABLE_ZIP" ]]; then
               echo "Missing expected Windows package outputs in $OBJ_DIST" >&2
               ls -la "$OBJ_DIST" || true
@@ -725,7 +726,9 @@ jobs:
 
             ditto "/tmp/stage-${ARCH}/${APP_NAME}" "/tmp/dmg-src-${ARCH}/${APP_NAME}"
             ln -s /Applications "/tmp/dmg-src-${ARCH}/Applications"
-            hdiutil create -volname "Drowse" \
+            # hdiutil's own size estimate is sometimes too small for the app.
+            DMG_MB=$(( $(du -sm "/tmp/dmg-src-${ARCH}" | cut -f1) * 5 / 4 + 100 ))
+            hdiutil create -volname "Drowse" -size "${DMG_MB}m" \
               -srcfolder "/tmp/dmg-src-${ARCH}" \
               -ov -format UDZO \
               "out-mac-${ARCH}/drowse-macos-${ARCH}.dmg"
