@@ -103,7 +103,34 @@ test("launcher options leave profiles and unrelated files alone", t => {
   for (const file of keep) assert.equal(fs.readFileSync(path.join(home, file), "utf8"), "fixture");
 });
 
-test("Linux launcher keeps the Zen Browser Lite profile and prefers a Drowse one", (t) => {
+const onWindows = process.platform === "win32";
+
+test("Windows launcher keeps the Zen Browser Lite profile and prefers a Drowse one", { skip: !onWindows }, (t) => {
+  const home = fs.mkdtempSync(path.join(tmpdir(), "drowse-profile-"));
+  t.after(() => fs.rmSync(home, { recursive: true, force: true }));
+  const bin = path.join(home, "zen.cmd");
+  fs.writeFileSync(bin, "@echo %*\r\n");
+  const launch = () =>
+    execFileSync(
+      "powershell",
+      [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        path.join(ROOT, "scripts/launchers/drowse.ps1"),
+        "-ZenExe",
+        bin,
+      ],
+      { env: { ...process.env, APPDATA: home }, encoding: "utf8" }
+    );
+  fs.mkdirSync(path.join(home, "Zen Browser Lite/profile"), { recursive: true });
+  assert.ok(launch().includes("Zen Browser Lite\\profile"));
+  fs.mkdirSync(path.join(home, "Drowse/profile"), { recursive: true });
+  assert.ok(launch().includes("Drowse\\profile"));
+});
+
+test("Linux launcher keeps the Zen Browser Lite profile and prefers a Drowse one", { skip: onWindows }, (t) => {
   const home = fs.mkdtempSync(path.join(tmpdir(), "drowse-profile-"));
   t.after(() => fs.rmSync(home, { recursive: true, force: true }));
   const env = { PATH: process.env.PATH, HOME: home };
