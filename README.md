@@ -14,13 +14,13 @@
 
 > **Unofficial, non-commercial community fork.** Not affiliated with, endorsed by, or sponsored by the Zen Browser team or Mozilla.
 
-[![Website](https://img.shields.io/badge/website-zenbrowserlite.vercel.app-E37664)](https://zenbrowserlite.vercel.app/)
+[![Website](https://img.shields.io/badge/website-drowsebrowser.vercel.app-E37664)](https://drowsebrowser.vercel.app/)
 [![Zen Lite CI](https://github.com/omerdeb/zen-browser-lite/actions/workflows/zen-lite-ci.yml/badge.svg)](https://github.com/omerdeb/zen-browser-lite/actions/workflows/zen-lite-ci.yml)
 [![Cross-Platform Builds](https://github.com/omerdeb/zen-browser-lite/actions/workflows/zen-lite-release.yml/badge.svg)](https://github.com/omerdeb/zen-browser-lite/actions/workflows/zen-lite-release.yml)
 [![Latest Release](https://raw.githubusercontent.com/omerdeb/omerdeb/output/zen-browser-lite-release.svg)](https://github.com/omerdeb/zen-browser-lite/releases/latest)
 [![Downloads](https://raw.githubusercontent.com/omerdeb/omerdeb/output/zen-browser-lite-downloads.svg)](https://github.com/omerdeb/zen-browser-lite/releases)
 
-Live website & downloads: **[zenbrowserlite.vercel.app](https://zenbrowserlite.vercel.app/)**
+Live website & downloads: **[drowsebrowser.vercel.app](https://drowsebrowser.vercel.app/)**
 
 </div>
 
