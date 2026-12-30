@@ -34,6 +34,10 @@
 - name: zenlite.unloader.include-pinned
   value: false
 
+# Tabs holding text the user typed into a form stay awake.
+- name: zenlite.unloader.keep-typed
+  value: true
+
 - name: zenlite.unloader.max-live-tabs
   value: 4
 

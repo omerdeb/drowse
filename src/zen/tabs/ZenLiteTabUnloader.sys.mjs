@@ -7,8 +7,9 @@
  *
  * Unloads tabs unused for `zenlite.unloader.after-seconds` while protecting
  * visible, media-playing, busy, Glance, empty, and (unless opted in) pinned or
- * essential tabs. Flushes session state before a non-forced `discardBrowser`.
- * This cannot save fields that SessionStore does not capture.
+ * essential tabs. Flushes session state before a non-forced `discardBrowser`,
+ * and keeps a tab awake while it holds text the user typed: a page restored from
+ * SessionStore can still drop it when its own scripts rebuild the form.
  */
 
 const PREFIX = "zenlite.unloader.";
@@ -285,6 +286,30 @@ async function getBrowserTreeMemoryKb() {
   return await readBrowserTreeMemoryKbOrPromise();
 }
 
+function hasTypedText(formdata) {
+  if (!formdata) {
+    return false;
+  }
+  // SessionStore only records fields whose value differs from the page's own.
+  const fields = [
+    ...Object.values(formdata.id ?? {}),
+    ...Object.values(formdata.xpath ?? {}),
+    formdata.innerHTML,
+  ];
+  return (
+    fields.some(value => typeof value === "string" && value.trim() !== "") ||
+    Boolean(formdata.children?.some(hasTypedText))
+  );
+}
+
+function tabHoldsTypedText(win, tab) {
+  if (!prefBool("keep-typed", true)) {
+    return false;
+  }
+  const state = win.SessionStore?.getTabState?.(tab);
+  return Boolean(state) && hasTypedText(JSON.parse(state).formdata);
+}
+
 function triggerMemoryCompaction() {
   if (typeof Cc === "undefined" || typeof Ci === "undefined") {
     return;
@@ -455,7 +480,7 @@ async function sweep() {
               prefInt("max-live-tabs", 4, 0),
               pressureLevel
             );
-          if (!stillAge && !stillBudget) {
+          if ((!stillAge && !stillBudget) || tabHoldsTypedText(win, tab)) {
             continue;
           }
           gBrowser.discardBrowser(tab);

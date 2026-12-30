@@ -379,3 +379,24 @@ test("falls back to tab.ownerDocument.defaultView when tab.ownerGlobal is undefi
   assert.equal(idle.linkedPanel, "");
   assert.equal(movedDoc.linkedPanel, "panel");
 });
+
+test("keeps tabs awake while they hold text the user typed", async t => {
+  const f = await fixture(t);
+  const formdata = {
+    comment: { id: { reply: "half a sentence" } },
+    frame: { children: [null, { xpath: { "//textarea": "in a frame" } }] },
+    checkbox: { id: { remember: true, note: "  " } },
+    untouched: undefined,
+  };
+  f.win.SessionStore = {
+    getTabState: tab => JSON.stringify({ entries: [], formdata: formdata[tab.name] }),
+  };
+  Object.keys(formdata).forEach(name => f.add(name));
+  await f.tick();
+  await f.tick(10_000);
+  const discarded = () => f.calls.filter(call => call.startsWith("discard:"));
+  assert.deepEqual(discarded(), ["discard:checkbox", "discard:untouched"]);
+  f.prefs.set("zenlite.unloader.keep-typed", false);
+  await f.tick(1);
+  assert.deepEqual(discarded().slice(2), ["discard:comment", "discard:frame"]);
+});
