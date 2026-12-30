@@ -615,6 +615,10 @@ jobs:
             throw "zen.exe not found inside portable archive"
           }
           Write-Host "Located binary: $zenExe"
+          $ini = Join-Path (Split-Path $zenExe) "application.ini"
+          if (-not (Select-String -Path $ini -SimpleMatch "URL=https://zen-updates.nexguard.duckdns.org/")) {
+            throw "Updates do not point to the Drowse server"
+          }
 
           Set-Content -Path "C:\zen-smoke\smoke.html" -Value "<!doctype html><html><body><h1>Drowse Windows Smoke</h1></body></html>" -Encoding UTF8
           $env:MOZ_HEADLESS = "1"
@@ -695,6 +699,7 @@ jobs:
 
             BIN_PATH="/tmp/stage-${ARCH}/${APP_NAME}/Contents/MacOS/zen"
             test -x "$BIN_PATH"
+            grep -F "URL=https://zen-updates.nexguard.duckdns.org/" "/tmp/stage-${ARCH}/${APP_NAME}/Contents/Resources/application.ini" || { echo "Updates do not point to the Drowse server" >&2; exit 1; }
             FILE_OUT="$(file "$BIN_PATH")"
             echo "$ARCH binary info: $FILE_OUT"
             if [[ "$ARCH" == "aarch64" ]]; then
@@ -807,6 +812,7 @@ jobs:
           '
 
           BIN_DIR="$(dirname "$ZEN_BIN")"
+          grep -F "URL=https://zen-updates.nexguard.duckdns.org/" "$BIN_DIR/application.ini" || { echo "Updates do not point to the Drowse server" >&2; exit 1; }
           if ! grep -aq "ZenLiteTabUnloader.sys.mjs" "$BIN_DIR/browser/omni.ja" 2>/dev/null \
             && ! grep -aq "ZenLiteTabUnloader.sys.mjs" "$BIN_DIR/omni.ja" 2>/dev/null; then
             echo "ZenLiteTabUnloader.sys.mjs missing from packaged omni.ja" >&2

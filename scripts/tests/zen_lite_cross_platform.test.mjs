@@ -201,6 +201,10 @@ test("surfer.json and public_key.der bind updates to Drowse self-hosted server",
     fs.readFileSync(path.join(ROOT, "surfer.json"), "utf8")
   );
   assert.equal(surfer.updateHostname, "zen-updates.nexguard.duckdns.org");
+  // moz.build does not see surfer's MOZ_APPUPDATE_HOST, so the patched default is what ships.
+  const mozBuild = fs.readFileSync(path.join(ROOT, "src/build/moz-build.patch"), "utf8");
+  const hosts = [...mozBuild.matchAll(/^\+.*MOZ_APPUPDATE_HOST"\] = "([^"]+)"/gm)].map(m => m[1]);
+  assert.deepEqual(hosts, [surfer.updateHostname]);
   assert.equal(surfer.brands.release.release.github.repo, "omerdeb/drowse");
   assert.equal(surfer.brands.twilight.release.github.repo, "omerdeb/drowse");
 
