@@ -6,19 +6,19 @@
 
 <div align="center">
 
-<img src="docs/media/zen-lite-hero.gif" alt="Zen Browser Lite Hero Preview" width="100%" />
+<img src="docs/assets/drowse-logo.png" alt="Drowse logo, a dormouse curled up asleep" width="140" />
 
-# Zen Browser Lite
+# Drowse
 
-**100% authentic [Zen Browser](https://github.com/zen-browser/desktop) interface, lighter memory footprint, and hot native modules ported to zero-dependency Rust.**
+**A low-memory web browser that puts idle tabs to sleep. Based on [Zen Browser](https://github.com/zen-browser/desktop), with hot native modules ported to zero-dependency Rust.**
 
-> **Unofficial, non-commercial community fork.** Not affiliated with, endorsed by, or sponsored by the Zen Browser team or Mozilla.
+> **Independent, unofficial fork.** Not affiliated with, endorsed by, or sponsored by the Zen Browser team or Mozilla. Drowse was called "Zen Browser Lite" until December 2026; it now has its own name and logo.
 
-[![Website](https://img.shields.io/badge/website-drowsebrowser.vercel.app-E37664)](https://drowsebrowser.vercel.app/)
-[![Zen Lite CI](https://github.com/omerdeb/zen-browser-lite/actions/workflows/zen-lite-ci.yml/badge.svg)](https://github.com/omerdeb/zen-browser-lite/actions/workflows/zen-lite-ci.yml)
-[![Cross-Platform Builds](https://github.com/omerdeb/zen-browser-lite/actions/workflows/zen-lite-release.yml/badge.svg)](https://github.com/omerdeb/zen-browser-lite/actions/workflows/zen-lite-release.yml)
-[![Latest Release](https://raw.githubusercontent.com/omerdeb/omerdeb/output/zen-browser-lite-release.svg)](https://github.com/omerdeb/zen-browser-lite/releases/latest)
-[![Downloads](https://raw.githubusercontent.com/omerdeb/omerdeb/output/zen-browser-lite-downloads.svg)](https://github.com/omerdeb/zen-browser-lite/releases)
+[![Website](https://img.shields.io/badge/website-drowsebrowser.vercel.app-103F24)](https://drowsebrowser.vercel.app/)
+[![Drowse CI](https://github.com/omerdeb/drowse/actions/workflows/zen-lite-ci.yml/badge.svg)](https://github.com/omerdeb/drowse/actions/workflows/zen-lite-ci.yml)
+[![Cross-Platform Builds](https://github.com/omerdeb/drowse/actions/workflows/zen-lite-release.yml/badge.svg)](https://github.com/omerdeb/drowse/actions/workflows/zen-lite-release.yml)
+[![Latest Release](https://raw.githubusercontent.com/omerdeb/omerdeb/output/drowse-release.svg)](https://github.com/omerdeb/drowse/releases/latest)
+[![Downloads](https://raw.githubusercontent.com/omerdeb/omerdeb/output/drowse-downloads.svg)](https://github.com/omerdeb/drowse/releases)
 
 Live website & downloads: **[drowsebrowser.vercel.app](https://drowsebrowser.vercel.app/)**
 
@@ -28,22 +28,24 @@ Live website & downloads: **[drowsebrowser.vercel.app](https://drowsebrowser.ver
 
 ## Downloads (Latest Release)
 
-Pre-built cross-platform packages are published on [GitHub Releases](https://github.com/omerdeb/zen-browser-lite/releases/latest):
+Pre-built cross-platform packages are published on [GitHub Releases](https://github.com/omerdeb/drowse/releases/latest):
+
+> **The current packages still carry the old name.** Files start with `zen-lite` and the app installs as Zen Browser Lite. The Drowse name and logo arrive with the next release; existing installs keep their profile and updates.
 
 | Platform | Architecture | Package | Isolated Launcher |
 | --- | --- | --- | --- |
-| Windows | `x86_64` | [zen-lite-win-x86_64-installer.exe](https://github.com/omerdeb/zen-browser-lite/releases/latest/download/zen-lite-win-x86_64-installer.exe) · [portable .zip](https://github.com/omerdeb/zen-browser-lite/releases/latest/download/zen-lite-win-x86_64-portable.zip) | [install-windows.ps1](scripts/launchers/install-windows.ps1) / [zen-lite.ps1](scripts/launchers/zen-lite.ps1) |
-| macOS | Apple Silicon (`aarch64`) | [zen-lite-macos-aarch64.dmg](https://github.com/omerdeb/zen-browser-lite/releases/latest/download/zen-lite-macos-aarch64.dmg) | [install-macos.sh](scripts/launchers/install-macos.sh) |
-| macOS | Intel (`x86_64`) | [zen-lite-macos-x86_64.dmg](https://github.com/omerdeb/zen-browser-lite/releases/latest/download/zen-lite-macos-x86_64.dmg) | [install-macos.sh](scripts/launchers/install-macos.sh) |
-| Linux | `x86_64` | [zen-lite-linux-x86_64.tar.xz](https://github.com/omerdeb/zen-browser-lite/releases/latest/download/zen-lite-linux-x86_64.tar.xz) | [install-linux.sh](scripts/launchers/install-linux.sh) |
-| Checksums | All | [SHA256SUMS.txt](https://github.com/omerdeb/zen-browser-lite/releases/latest/download/SHA256SUMS.txt) | — |
+| Windows | `x86_64` | [zen-lite-win-x86_64-installer.exe](https://github.com/omerdeb/drowse/releases/latest/download/zen-lite-win-x86_64-installer.exe) · [portable .zip](https://github.com/omerdeb/drowse/releases/latest/download/zen-lite-win-x86_64-portable.zip) | [install-windows.ps1](scripts/launchers/install-windows.ps1) / [zen-lite.ps1](scripts/launchers/zen-lite.ps1) |
+| macOS | Apple Silicon (`aarch64`) | [zen-lite-macos-aarch64.dmg](https://github.com/omerdeb/drowse/releases/latest/download/zen-lite-macos-aarch64.dmg) | [install-macos.sh](scripts/launchers/install-macos.sh) |
+| macOS | Intel (`x86_64`) | [zen-lite-macos-x86_64.dmg](https://github.com/omerdeb/drowse/releases/latest/download/zen-lite-macos-x86_64.dmg) | [install-macos.sh](scripts/launchers/install-macos.sh) |
+| Linux | `x86_64` | [zen-lite-linux-x86_64.tar.xz](https://github.com/omerdeb/drowse/releases/latest/download/zen-lite-linux-x86_64.tar.xz) | [install-linux.sh](scripts/launchers/install-linux.sh) |
+| Checksums | All | [SHA256SUMS.txt](https://github.com/omerdeb/drowse/releases/latest/download/SHA256SUMS.txt) | — |
 
 ---
 
 ## Pure-Rust Core Linked Into Gecko (`zen_lite_core` + `tokens-rs` + `scripts-rs`)
 
 <div align="center">
-<img src="docs/media/zen-lite-rust-core.gif" alt="Zen Lite Rust Architecture" width="100%" />
+<img src="docs/media/rust-core.gif" alt="Drowse Rust Architecture" width="100%" />
 </div>
 
 `zen_lite_core` compiles directly into Gecko `libxul` via `gkrust-shared` (`#![forbid(unsafe_code)]` on application logic, zero external crate dependencies):
@@ -61,10 +63,6 @@ Pre-built cross-platform packages are published on [GitHub Releases](https://git
 
 ## Low-Memory Layer & Budget Tab Unloader
 
-<div align="center">
-<img src="docs/media/zen-lite-memory-v2.gif" alt="Zen Lite Low-Memory Tab Unloader" width="100%" />
-</div>
-
 Built-in defaults in [prefs/zen/zen-lite-memory.yaml](prefs/zen/zen-lite-memory.yaml) and [ZenLiteTabUnloader.sys.mjs](src/zen/tabs/ZenLiteTabUnloader.sys.mjs):
 
 - **Site-isolated process discipline:** Disables background content prelaunch (`dom.ipc.processPrelaunch.enabled: false`), caps `dom.ipc.processCount.webIsolated` at `1`, and sets `dom.ipc.keepProcessesAlive.*: 0` while keeping Fission site isolation active.
@@ -75,9 +73,9 @@ Built-in defaults in [prefs/zen/zen-lite-memory.yaml](prefs/zen/zen-lite-memory.
 
 ## Memory Comparison (Reproducible Benchmark)
 
-Measured on Linux with [scripts/bench_memory_compare.py](scripts/bench_memory_compare.py) (`16` distinct `127.0.0.1..16` Fission sites opened in 1 window, `8 MiB` committed JS payload + ~2,000 DOM nodes + SVG + 2D canvas per tab) comparing stock Zen defaults vs **100% unmodified Zen Browser Lite** defaults in headless clean profiles using `/proc/<pid>/smaps_rollup` (`Pss + SwapPss` swap-invariant total):
+Measured on Linux with [scripts/bench_memory_compare.py](scripts/bench_memory_compare.py) (`16` distinct `127.0.0.1..16` Fission sites opened in 1 window, `8 MiB` committed JS payload + ~2,000 DOM nodes + SVG + 2D canvas per tab) running the same binary twice, once with Zen's stock values for the preferences Drowse changes and once with Drowse defaults, in headless clean profiles using `/proc/<pid>/smaps_rollup` (`Pss + SwapPss` swap-invariant total):
 
-| Snapshot (16 distinct Fission sites `127.0.0.1..16`, `8 MiB/tab`, headless) | Stock Zen defaults | Zen Browser Lite defaults | Delta |
+| Snapshot (16 distinct Fission sites `127.0.0.1..16`, `8 MiB/tab`, headless) | Zen preference values | Drowse defaults | Delta |
 | --- | ---: | ---: | ---: |
 | `T=25s` loaded (`PSS+SwapPss` / RSS / processes) | `1135.0 MiB` (`1014.0+120.9`) / `3188.9 MiB` (`26`) | `1102.6 MiB` (`1075.0+27.7`) / `3028.0 MiB` (`24`) | **`-2.9%` total** (`-5.0%` RSS) |
 | `T=95s` idle + unloader sweep (`PSS+SwapPss` / RSS / processes) | `958.4 MiB` (`740.5+217.9`) / `2898.3 MiB` (`26`) | `707.0 MiB` (`681.5+25.5`) / `1631.1 MiB` (`13`) | **`-26.2%` total** (`-43.7%` RSS, `-50%` procs) |
@@ -92,7 +90,7 @@ python3 scripts/bench_memory_compare.py --binary <path-to-zen> --tabs 16 --tab-m
 
 ## Self-Hosted Signed Auto-Updates
 
-- **Own MAR Update Server:** Builds target [`https://zen-updates.nexguard.duckdns.org`](https://zen-updates.nexguard.duckdns.org/health.json) (`surfer.json` `updateHostname`) with static `update.xml` manifests and **4096-bit RSA signed `.mar` archives** ([public_key.der](build/signing/public_key.der)) served from `omerdeb/zen-browser-lite` GitHub Releases, built & verified by [scripts/zen_lite_mar_release.py](scripts/zen_lite_mar_release.py).
+- **Own MAR Update Server:** Builds target [`https://zen-updates.nexguard.duckdns.org`](https://zen-updates.nexguard.duckdns.org/health.json) (`surfer.json` `updateHostname`) with static `update.xml` manifests and **4096-bit RSA signed `.mar` archives** ([public_key.der](build/signing/public_key.der)) served from `omerdeb/drowse` GitHub Releases, built & verified by [scripts/zen_lite_mar_release.py](scripts/zen_lite_mar_release.py).
 - **Low-overhead update prefs:** `app.update.auto: true` and `zen.updates.show-update-notification: true` keep Lite builds updated automatically (without overwriting your separate profile/cookies), while `app.update.background.enabled: false` avoids spawning an idle background updater service when the browser is closed.
 - **Automated upstream tracking:** [.github/workflows/zen-lite-upstream-watch.yml](.github/workflows/zen-lite-upstream-watch.yml) checks `zen-browser/desktop` every 12 hours and opens a sync PR (preserving `public_key.der` and Lite's `surfer.json` update config) or a conflict tracking issue.
 
@@ -100,7 +98,7 @@ python3 scripts/bench_memory_compare.py --binary <path-to-zen> --tabs 16 --tab-m
 
 ## Side-by-Side Isolated Installation
 
-All three OS installers isolate `Zen Browser Lite` (`MOZ_APP_REMOTINGNAME=zen-lite` + a separate profile folder) so an existing Zen Browser installation stays untouched:
+All three OS installers isolate Drowse (`MOZ_APP_REMOTINGNAME=zen-lite` + a separate profile folder) so an existing Zen Browser installation stays untouched:
 
 - **Windows (PowerShell):** Run `zen-lite-win-x86_64-installer.exe` or extract the portable `.zip` and run `.\scripts\launchers\install-windows.ps1` (launches with `-P zen-lite` / separate profile via `zen-lite.ps1`). **Windows SmartScreen note:** Since free community CI builds do not pay for an EV code-signing certificate, Defender SmartScreen may prompt on first run (*More info -> Run anyway*); you can audit the open-source CI workflow and verify every binary against `SHA256SUMS.txt` (`Get-FileHash <file> -Algorithm SHA256`).
 - **macOS:** Open the matching `.dmg` (`aarch64` for Apple Silicon or `x86_64` for Intel) and run `./scripts/launchers/install-macos.sh`. For ad-hoc signed CI builds on first launch, right-click the app -> **Open** (or clear quarantine if prompted: `xattr -dr com.apple.quarantine "/Applications/Zen Browser Lite.app"`).
@@ -119,6 +117,7 @@ All three OS installers isolate `Zen Browser Lite` (`MOZ_APP_REMOTINGNAME=zen-li
 
 - **Upstream Zen Browser:** Built on [zen-browser/desktop](https://github.com/zen-browser/desktop) ([zen-browser.app](https://zen-browser.app/)) by **The Zen Browser team**, licensed under the [Mozilla Public License 2.0 (MPL-2.0)](LICENSE).
 - **Mozilla / Firefox (Gecko):** Built atop Mozilla's Firefox / Gecko platform under **MPL-2.0**.
-- **Zen Browser Logo & Icons:** Official Zen icon assets are sourced unmodified from [zen-browser/branding-archive](https://github.com/zen-browser/branding-archive) under **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (`CC BY-NC-SA 4.0`)** — see [website/assets/ZEN-LOGO-NOTICE.txt](website/assets/ZEN-LOGO-NOTICE.txt). Used strictly non-commercially, with no claim of official affiliation or endorsement.
-- **Trademarks (MPL-2.0 §2.3):** "Zen Browser" and "Firefox" names and trademarks belong to their respective owners. This repository does not grant any trademark license; any upstream request to modify or remove branding will be respected promptly.
+- **Drowse name, logo & icons:** made for this project (the dormouse was generated with GPT Image) and built by [tools/branding/build_branding.py](https://github.com/omerdeb/drowse/blob/rename/drowse/tools/branding/build_branding.py). They replace the Zen logo from the next release on; the current packages still contain the Zen icons, used unmodified under [CC BY-NC-SA 4.0](website/assets/ZEN-LOGO-NOTICE.txt). The wordmark uses [Quicksand](https://github.com/andrew-paglinawan/QuicksandFamily) (OFL).
+- **Trademarks (MPL-2.0 §2.3):** "Zen Browser" and "Firefox" belong to their respective owners. They appear here only to say what Drowse is based on.
+- **Names inside the code:** the binary (`zen`), the `ZenLite*` modules, the `zenlite.*` preferences and the default profile folder keep their old identifiers, so existing installs keep their profile and updates.
 - **Archive branches:** Earlier experiments in this repository are preserved at `archive/zen-browser-lite-v1` and `archive/pure-rust-experiment`.
