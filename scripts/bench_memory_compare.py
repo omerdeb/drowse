@@ -320,7 +320,8 @@ def run_profile_bench(
         env["MOZ_DISABLE_AUTO_SAFE_MODE"] = "1"
 
         proc = subprocess.Popen(
-            [str(binary), "--headless", "--no-remote", "--profile", str(prof_dir), opener_url],
+            # The Windows launcher process would otherwise exit once the browser is up.
+            [str(binary), *(["--wait-for-browser"] if sys.platform == "win32" else []), "--headless", "--no-remote", "--profile", str(prof_dir), opener_url],
             env=env,
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
@@ -376,6 +377,7 @@ def main() -> int:
     )
     parser.add_argument("--single", metavar="LABEL", help="Measure one browser with its own defaults")
     parser.add_argument("--pref", action="append", default=[], metavar="NAME=JSON", help="Extra pref for --single")
+    parser.add_argument("--pref-file", type=Path, help="JSON object of prefs for --single")
     parser.add_argument("--repeat", type=int, default=1, help="Runs for --single (default: 1)")
     parser.add_argument("--json-out", type=Path, help="Write the --single result here")
     args = parser.parse_args()
@@ -383,8 +385,8 @@ def main() -> int:
     if sys.platform != "win32" and not sys.platform.startswith("linux"):
         sys.stderr.write("Error: only Linux and Windows are supported.\n")
         return 1
-    if args.pref and not args.single:
-        parser.error("--pref needs --single")
+    if (args.pref or args.pref_file) and not args.single:
+        parser.error("--pref and --pref-file need --single")
     if not (1 <= args.tabs <= 250):
         sys.stderr.write("Error: --tabs must be between 1 and 250.\n")
         return 1
@@ -412,9 +414,13 @@ def main() -> int:
 
         if args.single:
             user_js = LITE_USER_JS
+            prefs = json.loads(args.pref_file.read_text(encoding="utf-8")) if args.pref_file else {}
             for item in args.pref:
                 name, _, value = item.partition("=")
-                user_js += f"user_pref({json.dumps(name)}, {json.dumps(json.loads(value))});\n"
+                prefs[name] = json.loads(value)
+            user_js += "".join(
+                f"user_pref({json.dumps(name)}, {json.dumps(value)});\n" for name, value in prefs.items()
+            )
             runs = [
                 run_profile_bench(
                     binary, opener_url, user_js, args.single, args.loaded_at, args.idle_at

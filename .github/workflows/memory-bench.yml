@@ -24,18 +24,21 @@ jobs:
       matrix:
         os: [ubuntu-24.04, windows-latest]
         v:
-          - { name: zen, app: zen, prefs: "" }
-          - { name: drowse, app: drowse, prefs: "" }
-          - { name: live-3, app: drowse, prefs: "zenlite.unloader.max-live-tabs=3" }
-          - { name: live-2, app: drowse, prefs: "zenlite.unloader.max-live-tabs=2" }
-          - { name: bg-pressure, app: drowse, prefs: "dom.memory.memory_pressure_on_background=1" }
-          - { name: nursery-16m, app: drowse, prefs: "javascript.options.mem.nursery.max_kb=16384" }
-          - { name: no-phc, app: drowse, prefs: "memory.phc.enabled=false" }
-          - { name: no-gpu-process, app: drowse, prefs: "layers.gpu-process.enabled=false" }
+          - { name: zen, app: zen }
+          - { name: release, app: drowse }
+          - { name: source, app: source }
+          - { name: live-2, app: source, prefs: "zenlite.unloader.max-live-tabs=2" }
+          - { name: bg-pressure, app: source, prefs: "dom.memory.memory_pressure_on_background=1" }
+          - { name: nursery-16m, app: source, prefs: "javascript.options.mem.nursery.max_kb=16384" }
+          - { name: no-phc, app: source, prefs: "memory.phc.enabled=false" }
+          - { name: no-gpu-process, app: source, prefs: "layers.gpu-process.enabled=false" }
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: scripts
+          sparse-checkout: |
+            scripts
+            prefs/zen
+            src/zen/tabs
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
@@ -58,13 +61,38 @@ jobs:
             sudo apt-get update -qq; sudo apt-get install -y -qq libgtk-3-0t64 libdbus-glib-1-2 libasound2t64 libxt6t64 >/dev/null
             bin=$(find app -name zen -type f | head -1)
           fi
-          echo "BIN=$bin" >> "$GITHUB_ENV"; test -n "$bin"
+          test -n "$bin"; dir=$(dirname "$bin"); echo "BIN=$bin" >> "$GITHUB_ENV"
+          # An update during the run would replace the build being measured.
+          mkdir -p "$dir/distribution"
+          echo '{"policies":{"DisableAppUpdate":true}}' > "$dir/distribution/policies.json"
+          if [ "${{ matrix.v.app }}" = source ]; then
+            pip install -q pyyaml; python scripts/bench_apply_source.py "$dir" > prefs.json; cat prefs.json
+          fi
       - name: Measure
         shell: bash
         run: |
           args=(); for p in ${{ matrix.v.prefs }}; do args+=(--pref "$p"); done
-          python scripts/bench_memory_compare.py --binary "$BIN" --single "${{ matrix.v.name }}" "${args[@]}" --repeat 3 --json-out "result.json"
+          python scripts/bench_memory_compare.py --binary "$BIN" --single "${{ matrix.v.name }}" $([ -f prefs.json ] && echo --pref-file prefs.json) "${args[@]}" --repeat 3 --json-out "result.json"
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.os }}-${{ matrix.v.name }}
           path: result.json
+
+  # Does the published Windows package stay Drowse when it is allowed to update?
+  release-update:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - name: Run the published package with updates on
+        shell: bash
+        run: |
+          curl -fsSL -o pkg.zip "https://github.com/omerdeb/drowse/releases/download/$DROWSE_TAG/zen-lite-win-x86_64-portable.zip"
+          7z x -y -oapp pkg.zip >/dev/null; dir=$(dirname "$(find app -name zen.exe | head -1)")
+          show() { grep -E '^(Version|BuildID)=' "$dir/application.ini" | tr '\n' ' '; ls "$dir/browser/features" 2>/dev/null | head -2; unzip -l "$dir/browser/omni.ja" 2>/dev/null | grep -c ZenLiteTabUnloader || true; }
+          echo "before: $(show)"
+          mkdir prof; echo 'user_pref("app.update.interval", 10); user_pref("app.update.timerFirstInterval", 5000); user_pref("app.update.timerMinimumDelay", 5); user_pref("zen.welcome-screen.seen", true);' > prof/user.js
+          for i in 1 2 3; do
+            "$dir/zen.exe" --headless --no-remote --profile "$(cygpath -w "$PWD/prof")" about:blank & sleep 100
+            taskkill //F //IM zen.exe >/dev/null 2>&1 || true; sleep 15
+            echo "after run $i: $(show)"
+          done
