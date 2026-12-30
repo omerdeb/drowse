@@ -30,7 +30,11 @@ Live website & downloads: **[drowsebrowser.vercel.app](https://drowsebrowser.ver
 
 Pre-built cross-platform packages are published on [GitHub Releases](https://github.com/omerdeb/drowse/releases/latest):
 
-> **The current packages still carry the old name.** Files start with `zen-lite` and the app installs as Zen Browser Lite. The Drowse name and logo arrive with the next release; existing installs keep their profile and updates.
+> **The current packages still carry the old name.** Files start with `zen-lite` and the app installs as Zen Browser Lite. The Drowse name and logo arrive with the next release.
+>
+> **Turn off automatic updates in the current packages.** They ask Zen's update server by mistake and can turn into the official Zen Browser; on Windows this happened on the second launch. The next release fixes it and has to be installed by hand once.
+>
+> The current packages also predate the 5-minute timer, the 4-tab cap, the memory budget and the smaller caches described below. They unload tabs after 10 minutes.
 
 | Platform | Architecture | Package | Isolated Launcher |
 | --- | --- | --- | --- |
@@ -73,6 +77,15 @@ Built-in defaults in [prefs/zen/zen-lite-memory.yaml](prefs/zen/zen-lite-memory.
 
 ## Memory Comparison (Reproducible Benchmark)
 
+Against the **official Zen 1.25.1b** build, 95 seconds after opening 16 test tabs (median of 3 runs on GitHub-hosted runners, [memory-bench workflow](https://github.com/omerdeb/drowse/actions/workflows/memory-bench.yml)):
+
+| | Zen Browser | Current package | Next release |
+| --- | ---: | ---: | ---: |
+| Windows (USS) | 1036 MiB | 941 MiB (-9%) | 548 MiB (**-47%**) |
+| Linux (PSS + swap) | 1158 MiB | 1087 MiB (-6%) | 758 MiB (**-35%**) |
+
+The next release was measured as the current package with the new unloader and preferences put in. The older run below isolates the preferences.
+
 Measured on Linux with [scripts/bench_memory_compare.py](scripts/bench_memory_compare.py) (`16` distinct `127.0.0.1..16` Fission sites opened in 1 window, `8 MiB` committed JS payload + ~2,000 DOM nodes + SVG + 2D canvas per tab) running the same binary twice, once with Zen's stock values for the preferences Drowse changes and once with Drowse defaults, in headless clean profiles using `/proc/<pid>/smaps_rollup` (`Pss + SwapPss` swap-invariant total):
 
 | Snapshot (16 distinct Fission sites `127.0.0.1..16`, `8 MiB/tab`, headless) | Zen preference values | Drowse defaults | Delta |
@@ -89,6 +102,8 @@ python3 scripts/bench_memory_compare.py --binary <path-to-zen> --tabs 16 --tab-m
 ---
 
 ## Self-Hosted Signed Auto-Updates
+
+*Starting with the next release.*
 
 - **Own MAR Update Server:** Builds target [`https://zen-updates.nexguard.duckdns.org`](https://zen-updates.nexguard.duckdns.org/health.json) (`surfer.json` `updateHostname`) with static `update.xml` manifests and **4096-bit RSA signed `.mar` archives** ([public_key.der](build/signing/public_key.der)) served from `omerdeb/drowse` GitHub Releases, built & verified by [scripts/zen_lite_mar_release.py](scripts/zen_lite_mar_release.py).
 - **Low-overhead update prefs:** `app.update.auto: true` and `zen.updates.show-update-notification: true` keep Lite builds updated automatically (without overwriting your separate profile/cookies), while `app.update.background.enabled: false` avoids spawning an idle background updater service when the browser is closed.
