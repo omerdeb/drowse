@@ -33,7 +33,7 @@ ChromeUtils.defineLazyGetter(lazy, "toolbarBackgroundElement", () => {
 });
 
 ChromeUtils.defineLazyGetter(lazy, "l10n", () => {
-  return new Localization(["browser/zen-workspaces.ftl"], true);
+  return new Localization(["branding/brand.ftl", "browser/zen-workspaces.ftl"], true);
 });
 
 /**

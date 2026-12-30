@@ -5,7 +5,7 @@
 const lazy = {};
 
 ChromeUtils.defineLazyGetter(lazy, "overlayLocalization", () => {
-  return new Localization(["browser/zen-boosts.ftl"], true);
+  return new Localization(["branding/brand.ftl", "browser/zen-boosts.ftl"], true);
 });
 
 export class SelectorComponent {

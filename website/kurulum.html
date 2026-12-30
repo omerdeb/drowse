@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Kurulum &amp; İndir — Zen Browser Lite (Windows, macOS, Linux)</title>
+  <title>Kurulum &amp; İndir — Drowse (Windows, macOS, Linux)</title>
   <meta name="description" content="Windows .exe ve taşınabilir .zip, macOS Apple Silicon / Intel .dmg ve Linux .tar.xz paketleri ile mevcut Zen'den izole kurulum yönergeleri." />
-  <link rel="icon" type="image/svg+xml" href="assets/zen-logo.svg" />
+  <link rel="icon" type="image/svg+xml" href="assets/drowse-logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <script>
     try {
-      const saved = localStorage.getItem("zen-lite-theme");
+      const saved = localStorage.getItem("drowse-theme");
       const pref = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", saved || pref);
     } catch {}
@@ -22,8 +22,8 @@
   <header class="site-header">
     <div class="container nav-row">
       <a class="brand" href="./">
-        <img src="assets/zen-logo.svg" alt="Zen Browser logosu" width="28" height="28" />
-        <span>Zen Browser <span class="brand-lite">Lite</span></span>
+        <img src="assets/drowse-logo.svg" alt="Drowse logosu" width="28" height="28" />
+        <span>Drowse</span>
       </a>
       <nav class="nav-links" aria-label="Ana menü">
         <a href="ozellikler.html">Özellikler</a>
@@ -32,7 +32,7 @@
         <a href="sss.html">Sık sorulanlar</a>
       </nav>
       <div class="nav-actions">
-        <a class="nav-desktop-only btn btn-secondary btn-sm" href="https://github.com/omerdeb/zen-browser-lite" target="_blank" rel="noopener">GitHub</a>
+        <a class="nav-desktop-only btn btn-secondary btn-sm" href="https://github.com/omerdeb/drowse" target="_blank" rel="noopener">GitHub</a>
         <button id="theme-toggle" class="icon-btn" type="button" aria-label="Tema değiştir" title="Tema değiştir">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -55,7 +55,7 @@
         <a href="sss.html">Sık sorulanlar</a>
       </div>
       <div class="mobile-drawer-actions">
-        <a class="btn btn-secondary btn-sm" href="https://github.com/omerdeb/zen-browser-lite" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-secondary btn-sm" href="https://github.com/omerdeb/drowse" target="_blank" rel="noopener">GitHub</a>
         <a class="btn btn-primary btn-sm" href="#paketler">İndir →</a>
       </div>
     </div>
@@ -84,11 +84,11 @@
               <span class="dl-meta">x86_64</span>
             </div>
             <div class="dl-links">
-              <a class="dl-btn" data-asset-name="zen-lite-win-x86_64-installer.exe" href="https://github.com/omerdeb/zen-browser-lite/releases/latest/download/zen-lite-win-x86_64-installer.exe">
+              <a class="dl-btn" data-asset-name="drowse-win-x86_64-installer.exe" href="https://github.com/omerdeb/drowse/releases/latest/download/drowse-win-x86_64-installer.exe">
                 <span>Kurulum (.exe)</span>
                 <span class="size">112.8 MiB</span>
               </a>
-              <a class="dl-btn" data-asset-name="zen-lite-win-x86_64-portable.zip" href="https://github.com/omerdeb/zen-browser-lite/releases/latest/download/zen-lite-win-x86_64-portable.zip">
+              <a class="dl-btn" data-asset-name="drowse-win-x86_64-portable.zip" href="https://github.com/omerdeb/drowse/releases/latest/download/drowse-win-x86_64-portable.zip">
                 <span>Taşınabilir (.zip)</span>
                 <span class="size">164.3 MiB</span>
               </a>
@@ -101,11 +101,11 @@
               <span class="dl-meta">ARM64 &amp; Intel</span>
             </div>
             <div class="dl-links">
-              <a class="dl-btn" data-asset-name="zen-lite-macos-aarch64.dmg" href="https://github.com/omerdeb/zen-browser-lite/releases/latest/download/zen-lite-macos-aarch64.dmg">
+              <a class="dl-btn" data-asset-name="drowse-macos-aarch64.dmg" href="https://github.com/omerdeb/drowse/releases/latest/download/drowse-macos-aarch64.dmg">
                 <span>Apple Silicon (.dmg)</span>
                 <span class="size">157.8 MiB</span>
               </a>
-              <a class="dl-btn" data-asset-name="zen-lite-macos-x86_64.dmg" href="https://github.com/omerdeb/zen-browser-lite/releases/latest/download/zen-lite-macos-x86_64.dmg">
+              <a class="dl-btn" data-asset-name="drowse-macos-x86_64.dmg" href="https://github.com/omerdeb/drowse/releases/latest/download/drowse-macos-x86_64.dmg">
                 <span>Intel x64 (.dmg)</span>
                 <span class="size">170.6 MiB</span>
               </a>
@@ -118,11 +118,11 @@
               <span class="dl-meta">x86_64</span>
             </div>
             <div class="dl-links">
-              <a class="dl-btn" data-asset-name="zen-lite-linux-x86_64.tar.xz" href="https://github.com/omerdeb/zen-browser-lite/releases/latest/download/zen-lite-linux-x86_64.tar.xz">
+              <a class="dl-btn" data-asset-name="drowse-linux-x86_64.tar.xz" href="https://github.com/omerdeb/drowse/releases/latest/download/drowse-linux-x86_64.tar.xz">
                 <span>Arşiv (.tar.xz)</span>
                 <span class="size">108.4 MiB</span>
               </a>
-              <a class="dl-btn" data-asset-name="SHA256SUMS.txt" href="https://github.com/omerdeb/zen-browser-lite/releases/latest/download/SHA256SUMS.txt">
+              <a class="dl-btn" data-asset-name="SHA256SUMS.txt" href="https://github.com/omerdeb/drowse/releases/latest/download/SHA256SUMS.txt">
                 <span>SHA256SUMS.txt</span>
                 <span class="size">810 B</span>
               </a>
@@ -150,35 +150,35 @@
           <article id="windows" class="card" data-os-panel="windows">
             <h3>Windows 10 / 11 (x86_64)</h3>
             <p>
-              Standart kurulum için <code>zen-lite-win-x86_64-installer.exe</code> dosyasını çalıştır. Mevcut Zen kurulumundan tamamen izole bir profil ve masaüstü kısayolu oluşturmak için taşınabilir arşiv ile <a href="https://github.com/omerdeb/zen-browser-lite/blob/main/scripts/launchers/install-windows.ps1" target="_blank" rel="noopener" style="text-decoration:underline;">install-windows.ps1</a> betiğini kullanabilirsin:
+              Standart kurulum için <code>drowse-win-x86_64-installer.exe</code> dosyasını çalıştır. Mevcut Zen kurulumundan tamamen izole bir profil ve masaüstü kısayolu oluşturmak için taşınabilir arşiv ile <a href="https://github.com/omerdeb/drowse/blob/main/scripts/launchers/install-windows.ps1" target="_blank" rel="noopener" style="text-decoration:underline;">install-windows.ps1</a> betiğini kullanabilirsin:
             </p>
             <div class="cmd-box">
               <div class="cmd-bar">
                 <span class="cmd-label">PowerShell · İzole profil &amp; SHA-256 doğrulama</span>
                 <button class="copy-btn" type="button">Kopyala</button>
               </div>
-              <pre><code>Invoke-WebRequest "https://raw.githubusercontent.com/omerdeb/zen-browser-lite/main/scripts/launchers/zen-lite.ps1" -OutFile zen-lite.ps1
-Invoke-WebRequest "https://raw.githubusercontent.com/omerdeb/zen-browser-lite/main/scripts/launchers/install-windows.ps1" -OutFile install-windows.ps1
+              <pre><code>Invoke-WebRequest "https://raw.githubusercontent.com/omerdeb/drowse/main/scripts/launchers/drowse.ps1" -OutFile drowse.ps1
+Invoke-WebRequest "https://raw.githubusercontent.com/omerdeb/drowse/main/scripts/launchers/install-windows.ps1" -OutFile install-windows.ps1
 powershell -ExecutionPolicy Bypass -File .\install-windows.ps1 -ZenExe "C:\Yol\zen\zen.exe"</code></pre>
             </div>
             <div class="notice">
-              İmzasız açık kaynak derlemelerde ilk açılışta Windows SmartScreen uyarısı çıkabilir: <strong>Ek bilgi → Yine de çalıştır</strong> adımıyla açılır; indirdiğin dosyayı <code>Get-FileHash .\zen-lite-win-x86_64-installer.exe -Algorithm SHA256</code> ile <code>SHA256SUMS.txt</code> üzerinden doğrulayabilirsin.
+              İmzasız açık kaynak derlemelerde ilk açılışta Windows SmartScreen uyarısı çıkabilir: <strong>Ek bilgi → Yine de çalıştır</strong> adımıyla açılır; indirdiğin dosyayı <code>Get-FileHash .\drowse-win-x86_64-installer.exe -Algorithm SHA256</code> ile <code>SHA256SUMS.txt</code> üzerinden doğrulayabilirsin.
             </div>
           </article>
 
           <article id="macos" class="card" data-os-panel="macos">
             <h3>macOS (Apple Silicon &amp; Intel)</h3>
             <p>
-              İşlemcine göre <code>aarch64.dmg</code> veya <code>x86_64.dmg</code> disk kalıbını açıp uygulamayı Uygulamalar klasörüne sürükle. İzole profille ayrı paket sarmalayıcı (<code>~/Applications/Zen Browser Lite.app</code>) kurmak için <a href="https://github.com/omerdeb/zen-browser-lite/blob/main/scripts/launchers/install-macos.sh" target="_blank" rel="noopener" style="text-decoration:underline;">install-macos.sh</a> betiğini çalıştırabilirsin:
+              İşlemcine göre <code>aarch64.dmg</code> veya <code>x86_64.dmg</code> disk kalıbını açıp uygulamayı Uygulamalar klasörüne sürükle. İzole profille ayrı paket sarmalayıcı (<code>~/Applications/Drowse Launcher.app</code>) kurmak için <a href="https://github.com/omerdeb/drowse/blob/main/scripts/launchers/install-macos.sh" target="_blank" rel="noopener" style="text-decoration:underline;">install-macos.sh</a> betiğini çalıştırabilirsin:
             </p>
             <div class="cmd-box">
               <div class="cmd-bar">
                 <span class="cmd-label">macOS Terminal · İzole uygulama sarmalayıcı + Quarantine kaldırma</span>
                 <button class="copy-btn" type="button">Kopyala</button>
               </div>
-              <pre><code>curl -fsSLO "https://raw.githubusercontent.com/omerdeb/zen-browser-lite/main/scripts/launchers/install-macos.sh"
-bash install-macos.sh "/Applications/Zen.app"
-xattr -dr com.apple.quarantine "/Applications/Zen Browser Lite.app"</code></pre>
+              <pre><code>curl -fsSLO "https://raw.githubusercontent.com/omerdeb/drowse/main/scripts/launchers/install-macos.sh"
+bash install-macos.sh "/Applications/Drowse.app"
+xattr -dr com.apple.quarantine "/Applications/Drowse.app"</code></pre>
             </div>
             <div class="notice">
               İmzasız CI paketlerinde macOS Gatekeeper ilk seferde onay isteyebilir. Uygulamaya <strong>Sağ tık → Aç</strong> yapabilir veya yukarıdaki <code>xattr</code> komutunu kullanabilirsin.
@@ -188,15 +188,15 @@ xattr -dr com.apple.quarantine "/Applications/Zen Browser Lite.app"</code></pre>
           <article id="linux" class="card" data-os-panel="linux">
             <h3>Linux (x86_64 · KDE Wayland / GNOME / X11)</h3>
             <p>
-              Arşivi açtıktan sonra <a href="https://github.com/omerdeb/zen-browser-lite/blob/main/scripts/launchers/install-linux.sh" target="_blank" rel="noopener" style="text-decoration:underline;">install-linux.sh</a> betiği <code>~/.local/bin/zen-lite</code> komutunu, ayrı masaüstü girdisini (<code>StartupWMClass=zen-lite</code>) ve <code>~/.local/share/zen-lite/profile</code> profilini oluşturur:
+              Arşivi açtıktan sonra <a href="https://github.com/omerdeb/drowse/blob/main/scripts/launchers/install-linux.sh" target="_blank" rel="noopener" style="text-decoration:underline;">install-linux.sh</a> betiği <code>~/.local/bin/drowse</code> komutunu, ayrı masaüstü girdisini (<code>StartupWMClass=drowse</code>) ve <code>~/.local/share/drowse/profile</code> profilini oluşturur:
             </p>
             <div class="cmd-box">
               <div class="cmd-bar">
                 <span class="cmd-label">Bash · İndir, SHA-256 kontrol et ve izole kur</span>
                 <button class="copy-btn" type="button">Kopyala</button>
               </div>
-              <pre><code>tar -xf zen-lite-linux-x86_64.tar.xz
-curl -fsSLO "https://raw.githubusercontent.com/omerdeb/zen-browser-lite/main/scripts/launchers/install-linux.sh"
+              <pre><code>tar -xf drowse-linux-x86_64.tar.xz
+curl -fsSLO "https://raw.githubusercontent.com/omerdeb/drowse/main/scripts/launchers/install-linux.sh"
 bash install-linux.sh ./zen/zen</code></pre>
             </div>
           </article>
@@ -210,10 +210,10 @@ bash install-linux.sh ./zen/zen</code></pre>
       <div class="footer-grid">
         <div class="footer-col">
           <div class="brand" style="margin-bottom:10px;">
-            <img src="assets/zen-logo.svg" alt="Zen logosu" width="24" height="24" />
-            <span>Zen Browser <span class="brand-lite">Lite</span></span>
+            <img src="assets/drowse-logo.svg" alt="Drowse logosu" width="24" height="24" />
+            <span>Drowse</span>
           </div>
-          <p style="margin:0;">Zen Browser’ın resmî olmayan, açık kaynaklı ve sıfır telemetrili düşük bellek sürümü.</p>
+          <p style="margin:0;">Zen Browser tabanlı, bağımsız, açık kaynaklı ve sıfır telemetrili düşük bellekli tarayıcı.</p>
         </div>
         <div class="footer-col">
           <h4>Sayfalar</h4>
@@ -228,10 +228,10 @@ bash install-linux.sh ./zen/zen</code></pre>
         <div class="footer-col">
           <h4>Başlatıcı Betikleri</h4>
           <ul>
-            <li><a href="https://github.com/omerdeb/zen-browser-lite/blob/main/scripts/launchers/install-windows.ps1" target="_blank" rel="noopener">install-windows.ps1</a></li>
-            <li><a href="https://github.com/omerdeb/zen-browser-lite/blob/main/scripts/launchers/zen-lite.ps1" target="_blank" rel="noopener">zen-lite.ps1</a></li>
-            <li><a href="https://github.com/omerdeb/zen-browser-lite/blob/main/scripts/launchers/install-macos.sh" target="_blank" rel="noopener">install-macos.sh</a></li>
-            <li><a href="https://github.com/omerdeb/zen-browser-lite/blob/main/scripts/launchers/install-linux.sh" target="_blank" rel="noopener">install-linux.sh</a></li>
+            <li><a href="https://github.com/omerdeb/drowse/blob/main/scripts/launchers/install-windows.ps1" target="_blank" rel="noopener">install-windows.ps1</a></li>
+            <li><a href="https://github.com/omerdeb/drowse/blob/main/scripts/launchers/drowse.ps1" target="_blank" rel="noopener">drowse.ps1</a></li>
+            <li><a href="https://github.com/omerdeb/drowse/blob/main/scripts/launchers/install-macos.sh" target="_blank" rel="noopener">install-macos.sh</a></li>
+            <li><a href="https://github.com/omerdeb/drowse/blob/main/scripts/launchers/install-linux.sh" target="_blank" rel="noopener">install-linux.sh</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -239,13 +239,11 @@ bash install-linux.sh ./zen/zen</code></pre>
           <ul>
             <li><a href="https://zen-browser.app/" target="_blank" rel="noopener">Resmî Zen Browser</a></li>
             <li><a href="https://github.com/zen-browser/desktop" target="_blank" rel="noopener">zen-browser/desktop</a></li>
-            <li><a href="https://github.com/zen-browser/branding-archive" target="_blank" rel="noopener">branding-archive</a></li>
-            <li><a href="assets/ZEN-LOGO-NOTICE.txt">Logo Lisans Notu</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-legal">
-        <span>Kod: <a href="https://github.com/omerdeb/zen-browser-lite/blob/main/LICENSE" target="_blank" rel="noopener">MPL-2.0</a> · Özgün Zen logosu: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.tr" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>.</span>
+        <span>Kod: <a href="https://github.com/omerdeb/drowse/blob/main/LICENSE" target="_blank" rel="noopener">MPL-2.0</a>.</span>
         <span>Zen Browser ekibiyle resmî bağı yoktur.</span>
       </div>
     </div>

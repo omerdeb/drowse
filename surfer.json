@@ -1,6 +1,6 @@
 {
-  "name": "Zen Browser",
-  "vendor": "Zen OSS Team",
+  "name": "Drowse",
+  "vendor": "Drowse contributors",
   "appId": "zen",
   "binaryName": "zen",
   "version": {
@@ -16,13 +16,13 @@
   "brands": {
     "release": {
       "backgroundColor": "#282A33",
-      "brandShorterName": "Zen",
-      "brandShortName": "Zen",
-      "brandFullName": "Zen Browser",
+      "brandShorterName": "Drowse",
+      "brandShortName": "Drowse",
+      "brandFullName": "Drowse",
       "release": {
         "displayVersion": "1.25.1b",
         "github": {
-          "repo": "omerdeb/zen-browser-lite"
+          "repo": "omerdeb/drowse"
         },
         "archives": {
           "windows": "windows.mar",
@@ -36,13 +36,13 @@
     },
     "twilight": {
       "backgroundColor": "#282A33",
-      "brandShorterName": "Zen",
-      "brandShortName": "Twilight",
-      "brandFullName": "Zen Twilight",
+      "brandShorterName": "Drowse",
+      "brandShortName": "Drowse Twilight",
+      "brandFullName": "Drowse Twilight",
       "release": {
         "displayVersion": "1.26t",
         "github": {
-          "repo": "omerdeb/zen-browser-lite"
+          "repo": "omerdeb/drowse"
         }
       }
     }

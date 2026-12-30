@@ -1,4 +1,4 @@
-name: Zen Lite Upstream Release Watcher
+name: Drowse Upstream Release Watcher
 
 on:
   schedule:
@@ -76,7 +76,7 @@ jobs:
           set -e
 
           if [[ "$MERGE_RC" -eq 0 ]]; then
-            # Preserve Zen Browser Lite's MAR signing cert and update endpoint configuration.
+            # Preserve Drowse's MAR signing cert and update endpoint configuration.
             git checkout main -- build/signing/public_key.der
             POST_PUBKEY_SHA=$(sha256sum build/signing/public_key.der | awk '{print $1}')
             if [[ "$PRE_PUBKEY_SHA" != "$POST_PUBKEY_SHA" ]]; then
@@ -90,8 +90,8 @@ jobs:
 
           p = Path("surfer.json")
           data = json.loads(p.read_text(encoding="utf-8"))
-          data["brands"]["release"]["release"]["github"] = {"repo": "omerdeb/zen-browser-lite"}
-          data["brands"]["twilight"]["release"]["github"] = {"repo": "omerdeb/zen-browser-lite"}
+          data["brands"]["release"]["release"]["github"] = {"repo": "omerdeb/drowse"}
+          data["brands"]["twilight"]["release"]["github"] = {"repo": "omerdeb/drowse"}
           data["updateHostname"] = "zen-updates.nexguard.duckdns.org"
           p.write_text(json.dumps(data, indent=2), encoding="utf-8")
           PY_EOF
@@ -110,10 +110,10 @@ jobs:
 
           ### Preserved Lite Configuration
           - \`build/signing/public_key.der\` preserved (SHA-256: \`${POST_PUBKEY_SHA}\`)
-          - \`surfer.json\` keeps \`updateHostname: \"zen-updates.nexguard.duckdns.org\"\` and \`github.repo: \"omerdeb/zen-browser-lite\"\`
+          - \`surfer.json\` keeps \`updateHostname: \"zen-updates.nexguard.duckdns.org\"\` and \`github.repo: \"omerdeb/drowse\"\`
 
           ### Next Steps
-          1. Wait for **Zen Lite CI** checks on this PR to pass.
+          1. Wait for **Drowse CI** checks on this PR to pass.
           2. Merge this PR into \`main\`.
           3. Push release tag \`${NEXT_LITE_TAG}\` to build installers, sign MAR updates, create the GitHub Release, and publish \`update.xml\` manifests:
           \`\`\`bash

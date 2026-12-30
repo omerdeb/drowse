@@ -2,7 +2,7 @@
 # This Source Code Form is subject to the terms of the Mozilla Public
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
-"""Reproducible Linux PSS/RSS comparison: Stock Zen defaults vs Zen Browser Lite."""
+"""Reproducible Linux PSS/RSS comparison: Stock Zen defaults vs Drowse."""
 
 from __future__ import annotations
 
@@ -63,7 +63,7 @@ def make_page_html(
         else ""
     )
     items = "".join(
-        f'<div class="cell" data-idx="{i}">Tab {tab_index} node #{i} · Zen Lite benchmark payload</div>'
+        f'<div class="cell" data-idx="{i}">Tab {tab_index} node #{i} · Drowse benchmark payload</div>'
         for i in range(2000)
     )
     svg_rects = "".join(
@@ -220,9 +220,9 @@ def detect_binary(cli_value: str | None) -> Path:
         return p
 
     candidates = [
-        Path(shutil.which("zen-lite") or ""),
+        Path(shutil.which("drowse") or ""),
         Path(shutil.which("zen") or ""),
-        Path("~/.local/opt/zen-lite/zen").expanduser(),
+        Path("~/.local/opt/drowse/zen").expanduser(),
     ]
     for cand in candidates:
         if str(cand) and cand.is_file():
@@ -385,7 +385,7 @@ def main() -> int:
 
     print("### Markdown Summary")
     print(
-        f"| Snapshot ({args.tabs} distinct Fission sites 127.0.0.1..{args.tabs}, {args.tab_mb} MiB/tab, headless) | Stock Zen defaults | Zen Browser Lite defaults | Delta |"
+        f"| Snapshot ({args.tabs} distinct Fission sites 127.0.0.1..{args.tabs}, {args.tab_mb} MiB/tab, headless) | Stock Zen defaults | Drowse defaults | Delta |"
     )
     print("| --- | ---: | ---: | ---: |")
     print(

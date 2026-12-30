@@ -87,7 +87,7 @@ add_task(async function test_about_links() {
   );
   is(
     doc.getElementById("zen-about-issues").href,
-    "https://github.com/zen-browser/desktop/issues",
+    "https://github.com/omerdeb/drowse/issues",
     "Issues link points at the tracker"
   );
   const releaseNotes = doc.getElementById("zen-about-release-notes");

@@ -16,7 +16,7 @@ const tokensStudio = new URL("../tokens_studio.mjs", import.meta.url);
 const scriptsWrapper = new URL("../../rust/scripts-rs/index.cjs", import.meta.url);
 
 test("relocatable token bridge falls back without a binary and passes the caller's directory to both wires", async t => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), "zen-lite-tokens-")));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), "drowse-tokens-")));
   const cwd = process.cwd();
   const oldMode = process.env.RUST_ANYTHING_MODE;
   const oldUnit = process.env.RUST_ANYTHING_UNIT_TOKENS;
@@ -74,7 +74,7 @@ test("relocatable token bridge falls back without a binary and passes the caller
 });
 
 test("scripts-rs bridge falls back cleanly without .node and matches RUST_ANYTHING_MODE=old", async t => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), "zen-lite-scripts-")));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), "drowse-scripts-")));
   const oldMode = process.env.RUST_ANYTHING_MODE;
   const oldUnit = process.env.RUST_ANYTHING_UNIT_SCRIPTS;
   t.after(() => {

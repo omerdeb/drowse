@@ -7,7 +7,7 @@ set -euo pipefail
 
 usage() {
   echo "Usage: $0 [PATH | --uninstall | -h | --help]"
-  echo "  --uninstall  Remove the launcher and keep the Zen Lite profile."
+  echo "  --uninstall  Remove the launcher and keep the Drowse profile."
 }
 
 if (( $# > 1 )); then
@@ -20,11 +20,11 @@ case "${1:-}" in
   -*) echo "Unknown option: $1" >&2; usage >&2; exit 2 ;;
 esac
 
-APP_BUNDLE="$HOME/Applications/Zen Browser Lite.app"
+APP_BUNDLE="$HOME/Applications/Drowse Launcher.app"
 if [[ "${1:-}" == --uninstall ]]; then
   if [[ -e "$APP_BUNDLE" ]]; then
     if [[ -L "$APP_BUNDLE" || ! -f "$APP_BUNDLE/Contents/Info.plist" ]] ||
-       ! grep -Fq '<string>io.github.m3lonxd.zen-browser-lite</string>' "$APP_BUNDLE/Contents/Info.plist"; then
+       ! grep -Fq '<string>io.github.omerdeb.drowse</string>' "$APP_BUNDLE/Contents/Info.plist"; then
       echo "Refusing to remove an unrecognized app: $APP_BUNDLE" >&2
       exit 1
     fi
@@ -35,7 +35,7 @@ if [[ "${1:-}" == --uninstall ]]; then
         exit 1
       fi
     done
-    rm -f "$contents/MacOS/zen-lite" "$contents/Resources/zen-lite.icns" "$contents/Info.plist"
+    rm -f "$contents/MacOS/drowse" "$contents/Resources/drowse.icns" "$contents/Info.plist"
     rmdir "$contents/MacOS" "$contents/Resources" "$contents" "$APP_BUNDLE" 2>/dev/null || true
   fi
   exit 0
@@ -45,6 +45,8 @@ TARGET_APP="${1:-}"
 if [[ -z "$TARGET_APP" ]]; then
   for candidate in \
     "/Applications/Zen.app" \
+    "/Applications/Drowse.app" \
+    "$HOME/Applications/Drowse.app" \
     "/Applications/Zen Browser.app" \
     "$HOME/Applications/Zen.app" \
     "$HOME/Applications/Zen Browser.app"; do
@@ -65,7 +67,7 @@ MACOS_DIR="$APP_BUNDLE/Contents/MacOS"
 RES_DIR="$APP_BUNDLE/Contents/Resources"
 mkdir -p "$MACOS_DIR" "$RES_DIR"
 
-ICON_NAME="zen-lite.icns"
+ICON_NAME="drowse.icns"
 SOURCE_ICON=""
 for icns in \
   "$TARGET_APP/Contents/Resources/firefox.icns" \
@@ -93,15 +95,15 @@ cat > "$APP_BUNDLE/Contents/Info.plist" <<EOF
   <key>CFBundleDevelopmentRegion</key>
   <string>en</string>
   <key>CFBundleExecutable</key>
-  <string>zen-lite</string>
+  <string>drowse</string>
   <key>CFBundleIconFile</key>
   <string>${ICON_NAME}</string>
   <key>CFBundleIdentifier</key>
-  <string>io.github.m3lonxd.zen-browser-lite</string>
+  <string>io.github.omerdeb.drowse</string>
   <key>CFBundleInfoDictionaryVersion</key>
   <string>6.0</string>
   <key>CFBundleName</key>
-  <string>Zen Browser Lite</string>
+  <string>Drowse</string>
   <key>CFBundlePackageType</key>
   <string>APPL</string>
   <key>CFBundleShortVersionString</key>
@@ -114,12 +116,17 @@ cat > "$APP_BUNDLE/Contents/Info.plist" <<EOF
 </plist>
 EOF
 
-cat > "$MACOS_DIR/zen-lite" <<EOF
+cat > "$MACOS_DIR/drowse" <<EOF
 #!/usr/bin/env bash
 set -euo pipefail
 
 BIN="${TARGET_APP}/Contents/MacOS/zen"
-PROFILE_DIR="\${HOME}/Library/Application Support/Zen Browser Lite/profile"
+SUPPORT_DIR="\${HOME}/Library/Application Support"
+PROFILE_DIR="\$SUPPORT_DIR/Drowse/profile"
+# Drowse was called Zen Browser Lite before: keep using that profile if it is there.
+if [[ ! -d "\$PROFILE_DIR" && -d "\$SUPPORT_DIR/Zen Browser Lite/profile" ]]; then
+  PROFILE_DIR="\$SUPPORT_DIR/Zen Browser Lite/profile"
+fi
 
 has_profile_arg=0
 for arg in "\$@"; do
@@ -131,7 +138,7 @@ for arg in "\$@"; do
   esac
 done
 
-export MOZ_APP_REMOTINGNAME=zen-lite
+export MOZ_APP_REMOTINGNAME=drowse
 
 if [[ "\$has_profile_arg" -eq 0 ]]; then
   mkdir -p "\$PROFILE_DIR"
@@ -140,11 +147,11 @@ else
   exec "\$BIN" "\$@"
 fi
 EOF
-chmod +x "$MACOS_DIR/zen-lite"
+chmod +x "$MACOS_DIR/drowse"
 
 if command -v xattr >/dev/null 2>&1; then
   xattr -cr "$APP_BUNDLE" 2>/dev/null || true
 fi
 
 echo "Installed macOS wrapper app: $APP_BUNDLE"
-echo "Uses isolated profile + MOZ_APP_REMOTINGNAME=zen-lite."
+echo "Uses isolated profile + MOZ_APP_REMOTINGNAME=drowse."

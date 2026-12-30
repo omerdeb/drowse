@@ -3,7 +3,7 @@
 // file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 /**
- * Timed background tab unloader for Zen Browser Lite.
+ * Timed background tab unloader for Drowse.
  *
  * Unloads tabs unused for `zenlite.unloader.after-seconds` while protecting
  * visible, media-playing, busy, Glance, empty, and (unless opted in) pinned or
@@ -464,7 +464,7 @@ async function sweep() {
             discardedCount += 1;
           }
         } catch (e) {
-          console.error("Zen Browser Lite: could not unload tab", e);
+          console.error("Drowse: could not unload tab", e);
         }
       }
 
@@ -490,7 +490,7 @@ async function sweep() {
       }
     }
   } catch (e) {
-    console.error("Zen Browser Lite: unloader sweep failed", e);
+    console.error("Drowse: unloader sweep failed", e);
   }
   schedule();
 }

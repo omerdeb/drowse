@@ -5,7 +5,7 @@
 [CmdletBinding()]
 param(
   [string]$ZenExe = "",
-  [string]$InstallDir = (Join-Path $env:LOCALAPPDATA "Zen Browser Lite")
+  [string]$InstallDir = (Join-Path $env:LOCALAPPDATA "Drowse")
 )
 
 $ErrorActionPreference = "Stop"
@@ -14,6 +14,9 @@ if (-not $ZenExe) {
   $candidates = @(
     (Join-Path $PSScriptRoot "zen.exe"),
     (Join-Path (Split-Path -Parent $PSScriptRoot) "zen.exe"),
+    (Join-Path $env:ProgramFiles "Drowse\zen.exe"),
+    (Join-Path ${env:ProgramFiles(x86)} "Drowse\zen.exe"),
+    (Join-Path $env:LOCALAPPDATA "Drowse\zen.exe"),
     (Join-Path $env:ProgramFiles "Zen Browser\zen.exe"),
     (Join-Path ${env:ProgramFiles(x86)} "Zen Browser\zen.exe"),
     (Join-Path $env:LOCALAPPDATA "Zen Browser\zen.exe")
@@ -27,19 +30,19 @@ if (-not $ZenExe -or -not (Test-Path -LiteralPath $ZenExe)) {
 }
 
 $ZenExe = (Resolve-Path -LiteralPath $ZenExe).Path
-$launcherSrc = Join-Path $PSScriptRoot "zen-lite.ps1"
+$launcherSrc = Join-Path $PSScriptRoot "drowse.ps1"
 if (-not (Test-Path -LiteralPath $launcherSrc)) {
   throw "Expected launcher script alongside installer: $launcherSrc"
 }
 
 New-Item -ItemType Directory -Force -Path $InstallDir | Out-Null
-$installedLauncher = Join-Path $InstallDir "zen-lite.ps1"
+$installedLauncher = Join-Path $InstallDir "drowse.ps1"
 Copy-Item -LiteralPath $launcherSrc -Destination $installedLauncher -Force
 
 $shell = New-Object -ComObject WScript.Shell
 $shortcutTargets = @(
-  (Join-Path ([Environment]::GetFolderPath("Programs")) "Zen Browser Lite.lnk"),
-  (Join-Path ([Environment]::GetFolderPath("Desktop")) "Zen Browser Lite.lnk")
+  (Join-Path ([Environment]::GetFolderPath("Programs")) "Drowse.lnk"),
+  (Join-Path ([Environment]::GetFolderPath("Desktop")) "Drowse.lnk")
 )
 
 foreach ($lnkPath in $shortcutTargets) {
@@ -48,9 +51,9 @@ foreach ($lnkPath in $shortcutTargets) {
   $sc.Arguments = "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$installedLauncher`" -ZenExe `"$ZenExe`""
   $sc.WorkingDirectory = Split-Path -Parent $ZenExe
   $sc.IconLocation = "$ZenExe,0"
-  $sc.Description = "Zen Browser Lite (Low Memory + Rust Core)"
+  $sc.Description = "Drowse (Low Memory + Rust Core)"
   $sc.Save()
 }
 
-Write-Host "Installed Zen Browser Lite launcher to: $installedLauncher"
-Write-Host "Shortcuts created (isolated profile + MOZ_APP_REMOTINGNAME=zen-lite)."
+Write-Host "Installed Drowse launcher to: $installedLauncher"
+Write-Host "Shortcuts created (isolated profile + MOZ_APP_REMOTINGNAME=drowse)."

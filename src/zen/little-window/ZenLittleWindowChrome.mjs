@@ -21,7 +21,7 @@ ChromeUtils.defineESModuleGetters(lazy, {
 ChromeUtils.defineLazyGetter(
   lazy,
   "l10n",
-  () => new Localization(["browser/zen-workspaces.ftl"], true)
+  () => new Localization(["branding/brand.ftl", "browser/zen-workspaces.ftl"], true)
 );
 
 ChromeUtils.defineLazyGetter(lazy, "graphemes", () => new Intl.Segmenter());

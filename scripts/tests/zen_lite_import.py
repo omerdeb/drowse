@@ -22,7 +22,7 @@ CRATE = Path("zen/rust/zen_lite_core")
 def verify(recovered):
     # Derive patch names the same way as the existing Surfer patches.
     patches = [SRC / (target.replace(".", "-") + ".patch") for target in TARGETS]
-    with tempfile.TemporaryDirectory(prefix="zen-lite-import-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="drowse-import-") as tmp:
         engine = Path(tmp) / "engine"
         for target in TARGETS:
             out = engine / target

@@ -2,7 +2,7 @@ name: Star Gate
 
 on:
   workflow_run:
-    workflows: ["Zen Lite CI"]
+    workflows: ["Drowse CI"]
     types: [completed]
   watch:
     types: [started]

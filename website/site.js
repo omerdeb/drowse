@@ -4,34 +4,34 @@
 
 (() => {
   const RELEASE_BASE =
-    "https://github.com/omerdeb/zen-browser-lite/releases/latest/download";
+    "https://github.com/omerdeb/drowse/releases/latest/download";
   const LATEST_RELEASE_URL =
-    "https://github.com/omerdeb/zen-browser-lite/releases/latest";
+    "https://github.com/omerdeb/drowse/releases/latest";
   const LATEST_API_URL =
-    "https://api.github.com/repos/omerdeb/zen-browser-lite/releases/latest";
+    "https://api.github.com/repos/omerdeb/drowse/releases/latest";
   const ASSETS = {
     winExe: {
       label: "Windows Kurulum (.exe) İndir",
-      fileName: "zen-lite-win-x86_64-installer.exe",
-      url: `${RELEASE_BASE}/zen-lite-win-x86_64-installer.exe`,
+      fileName: "drowse-win-x86_64-installer.exe",
+      url: `${RELEASE_BASE}/drowse-win-x86_64-installer.exe`,
       osKey: "windows",
     },
     macArm: {
       label: "macOS Apple Silicon (.dmg) İndir",
-      fileName: "zen-lite-macos-aarch64.dmg",
-      url: `${RELEASE_BASE}/zen-lite-macos-aarch64.dmg`,
+      fileName: "drowse-macos-aarch64.dmg",
+      url: `${RELEASE_BASE}/drowse-macos-aarch64.dmg`,
       osKey: "macos",
     },
     macIntel: {
       label: "macOS Intel (.dmg) İndir",
-      fileName: "zen-lite-macos-x86_64.dmg",
-      url: `${RELEASE_BASE}/zen-lite-macos-x86_64.dmg`,
+      fileName: "drowse-macos-x86_64.dmg",
+      url: `${RELEASE_BASE}/drowse-macos-x86_64.dmg`,
       osKey: "macos",
     },
     linuxTar: {
       label: "Linux x64 (.tar.xz) İndir",
-      fileName: "zen-lite-linux-x86_64.tar.xz",
-      url: `${RELEASE_BASE}/zen-lite-linux-x86_64.tar.xz`,
+      fileName: "drowse-linux-x86_64.tar.xz",
+      url: `${RELEASE_BASE}/drowse-linux-x86_64.tar.xz`,
       osKey: "linux",
     },
   };
@@ -95,7 +95,7 @@
   function applyTheme(next) {
     root.setAttribute("data-theme", next);
     try {
-      localStorage.setItem("zen-lite-theme", next);
+      localStorage.setItem("drowse-theme", next);
     } catch {}
     const btn = document.getElementById("theme-toggle");
     if (btn) {

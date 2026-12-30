@@ -16,4 +16,4 @@ npm run tokens -- --check
 
 - [ ] I have starred this repository (required by [`.github/workflows/star-check.yml`](.github/workflows/star-check.yml))
 - [ ] Changes target `main` and stay focused on a single issue or improvement
-- [ ] Relevant `Zen Lite CI` checks pass locally
+- [ ] Relevant `Drowse CI` checks pass locally

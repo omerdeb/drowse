@@ -4,7 +4,7 @@
 "use strict";
 
 add_task(async function test_zen_keys_are_listed() {
-  const l10n = new Localization(["browser/preferences/zen-preferences.ftl"]);
+  const l10n = new Localization(["branding/brand.ftl", "browser/preferences/zen-preferences.ftl"]);
   const [layoutTitle, toggleLabel, tabsTitle, copyURLLabel] =
     await l10n.formatValues([
       { id: "zenCKSOption-group-zen-layout" },

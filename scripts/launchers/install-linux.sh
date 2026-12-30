@@ -7,7 +7,7 @@ set -euo pipefail
 
 usage() {
   echo "Usage: $0 [PATH | --uninstall | -h | --help]"
-  echo "  --uninstall  Remove the launcher and keep the Zen Lite profile."
+  echo "  --uninstall  Remove the launcher and keep the Drowse profile."
 }
 
 if (( $# > 1 )); then
@@ -23,9 +23,9 @@ esac
 LOCAL_BIN="$HOME/.local/bin"
 APPS_DIR="$HOME/.local/share/applications"
 if [[ "${1:-}" == --uninstall ]]; then
-  rm -f "$LOCAL_BIN/zen-lite" "$APPS_DIR/zen-lite.desktop"
+  rm -f "$LOCAL_BIN/drowse" "$APPS_DIR/drowse.desktop"
   for size in 16 32 48 64 128; do
-    rm -f "$HOME/.local/share/icons/hicolor/${size}x${size}/apps/zen-lite.png"
+    rm -f "$HOME/.local/share/icons/hicolor/${size}x${size}/apps/drowse.png"
   done
   update-desktop-database "$APPS_DIR" 2>/dev/null || true
   exit 0
@@ -57,12 +57,17 @@ BIN_DIR="$(dirname "$BIN")"
 ICON_DIR="$HOME/.local/share/icons/hicolor/scalable/apps"
 mkdir -p "$LOCAL_BIN" "$APPS_DIR" "$ICON_DIR"
 
-cat > "$LOCAL_BIN/zen-lite" <<EOF
+cat > "$LOCAL_BIN/drowse" <<EOF
 #!/usr/bin/env bash
 set -euo pipefail
 
 BIN="$BIN"
-PROFILE_DIR="\${XDG_DATA_HOME:-\$HOME/.local/share}/zen-lite/profile"
+DATA_HOME="\${XDG_DATA_HOME:-\$HOME/.local/share}"
+PROFILE_DIR="\$DATA_HOME/drowse/profile"
+# Drowse was called Zen Browser Lite before: keep using that profile if it is there.
+if [[ ! -d "\$PROFILE_DIR" && -d "\$DATA_HOME/zen-lite/profile" ]]; then
+  PROFILE_DIR="\$DATA_HOME/zen-lite/profile"
+fi
 
 has_profile_arg=0
 for arg in "\$@"; do
@@ -74,18 +79,18 @@ for arg in "\$@"; do
   esac
 done
 
-export MOZ_APP_REMOTINGNAME=zen-lite
+export MOZ_APP_REMOTINGNAME=drowse
 
 if [[ "\$has_profile_arg" -eq 0 ]]; then
   mkdir -p "\$PROFILE_DIR"
-  exec "\$BIN" --class zen-lite --name zen-lite --profile "\$PROFILE_DIR" "\$@"
+  exec "\$BIN" --class drowse --name drowse --profile "\$PROFILE_DIR" "\$@"
 else
-  exec "\$BIN" --class zen-lite --name zen-lite "\$@"
+  exec "\$BIN" --class drowse --name drowse "\$@"
 fi
 EOF
-chmod +x "$LOCAL_BIN/zen-lite"
+chmod +x "$LOCAL_BIN/drowse"
 
-ICON_VALUE="zen-lite"
+ICON_VALUE="drowse"
 OFFICIAL_ICON="$BIN_DIR/browser/chrome/icons/default/default128.png"
 if [[ -f "$OFFICIAL_ICON" ]]; then
   ICON_VALUE="$OFFICIAL_ICON"
@@ -95,22 +100,22 @@ for size in 16 32 48 64 128; do
   if [[ -f "$SRC_ICON" ]]; then
     ICON_PNG_DIR="$HOME/.local/share/icons/hicolor/${size}x${size}/apps"
     mkdir -p "$ICON_PNG_DIR"
-    cp "$SRC_ICON" "$ICON_PNG_DIR/zen-lite.png"
+    cp "$SRC_ICON" "$ICON_PNG_DIR/drowse.png"
   fi
 done
 
-cat > "$APPS_DIR/zen-lite.desktop" <<EOF
+cat > "$APPS_DIR/drowse.desktop" <<EOF
 [Desktop Entry]
 Type=Application
-Name=Zen Browser Lite
+Name=Drowse
 GenericName=Web Browser
-Comment=Unofficial low-memory Zen Browser build with Rust core
-Exec=$LOCAL_BIN/zen-lite %u
+Comment=Low-memory web browser based on Zen Browser (unofficial)
+Exec=$LOCAL_BIN/drowse %u
 Icon=$ICON_VALUE
 Terminal=false
 Categories=Network;WebBrowser;
 MimeType=text/html;text/xml;application/xhtml+xml;x-scheme-handler/http;x-scheme-handler/https;
-StartupWMClass=zen-lite
+StartupWMClass=drowse
 StartupNotify=true
 EOF
 
@@ -136,4 +141,4 @@ EOF
   fi
 fi
 
-echo "Installed $LOCAL_BIN/zen-lite and $APPS_DIR/zen-lite.desktop"
+echo "Installed $LOCAL_BIN/drowse and $APPS_DIR/drowse.desktop"

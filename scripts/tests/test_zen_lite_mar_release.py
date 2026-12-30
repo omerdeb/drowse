@@ -61,7 +61,7 @@ class ZenLiteMarReleaseTests(unittest.TestCase):
             tag = "v1.25.2b-lite"
             records = mar_release.process_release(
                 tag=tag,
-                repo="omerdeb/zen-browser-lite",
+                repo="omerdeb/drowse",
                 mar_dir=mar_dir,
                 out_mar_dir=out_mar_dir,
                 out_site_dir=out_site_dir,
@@ -84,7 +84,7 @@ class ZenLiteMarReleaseTests(unittest.TestCase):
             self.assertIsNotNone(arm_patch)
             self.assertEqual(
                 arm_patch.attrib["URL"],
-                f"https://github.com/omerdeb/zen-browser-lite/releases/download/{tag}/macos-aarch64.mar",
+                f"https://github.com/omerdeb/drowse/releases/download/{tag}/macos-aarch64.mar",
             )
 
             x64_xml = ET.parse(
@@ -94,7 +94,7 @@ class ZenLiteMarReleaseTests(unittest.TestCase):
             self.assertIsNotNone(x64_patch)
             self.assertEqual(
                 x64_patch.attrib["URL"],
-                f"https://github.com/omerdeb/zen-browser-lite/releases/download/{tag}/macos-x64.mar",
+                f"https://github.com/omerdeb/drowse/releases/download/{tag}/macos-x64.mar",
             )
 
             latest = json.loads((out_site_dir / "latest.json").read_text(encoding="utf-8"))

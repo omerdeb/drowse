@@ -19,7 +19,7 @@ ChromeUtils.defineLazyGetter(
   lazy,
   "l10n",
   () =>
-    new Localization(["browser/zen-library.ftl", "browser/downloads.ftl"], true)
+    new Localization(["branding/brand.ftl", "browser/zen-library.ftl", "browser/downloads.ftl"], true)
 );
 
 ChromeUtils.defineLazyGetter(

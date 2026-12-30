@@ -1,4 +1,4 @@
-name: Zen Lite Cross-Platform Build (.exe / .dmg / Linux)
+name: Drowse Cross-Platform Build (.exe / .dmg / Linux)
 
 permissions:
   contents: write
@@ -132,7 +132,7 @@ jobs:
           rm -f wine.tar.zst
           ./mach python --virtualenv build taskcluster/scripts/misc/get_vs.py build/vs/vs2026.yaml ~/win-cross/vs2026
 
-      - name: Import Zen Browser Lite patches + l10n
+      - name: Import Drowse patches + l10n
         env:
           SURFER_COMPAT: ${{ matrix.arch }}
           SURFER_PLATFORM: win32
@@ -197,8 +197,8 @@ jobs:
               ls -la dist || true
               exit 1
             fi
-            cp "$INST_EXE" "out-win/zen-lite-win-${{ matrix.arch }}-installer.exe"
-            cp "$PORTABLE_ZIP" "out-win/zen-lite-win-${{ matrix.arch }}-portable.zip"
+            cp "$INST_EXE" "out-win/drowse-win-${{ matrix.arch }}-installer.exe"
+            cp "$PORTABLE_ZIP" "out-win/drowse-win-${{ matrix.arch }}-portable.zip"
           else
             cd engine
             ./mach package
@@ -211,10 +211,10 @@ jobs:
               ls -la "$OBJ_DIST" || true
               exit 1
             fi
-            cp "$INST_EXE" "out-win/zen-lite-win-${{ matrix.arch }}-installer.exe"
-            cp "$PORTABLE_ZIP" "out-win/zen-lite-win-${{ matrix.arch }}-portable.zip"
+            cp "$INST_EXE" "out-win/drowse-win-${{ matrix.arch }}-installer.exe"
+            cp "$PORTABLE_ZIP" "out-win/drowse-win-${{ matrix.arch }}-portable.zip"
           fi
-          cp scripts/launchers/zen-lite.ps1 scripts/launchers/install-windows.ps1 out-win/
+          cp scripts/launchers/drowse.ps1 scripts/launchers/install-windows.ps1 out-win/
           ls -lh out-win/
 
           if [[ -s "dist/output.mar" && -d "dist/update" ]]; then
@@ -231,7 +231,7 @@ jobs:
       - name: Upload Windows artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: zen-lite-windows-${{ matrix.arch }}
+          name: drowse-windows-${{ matrix.arch }}
           path: out-win/
           retention-days: 14
 
@@ -317,7 +317,7 @@ jobs:
           ./mach artifact toolchain --from-build linux64-cctools-port linux64-libdmg linux64-hfsplus
           mv cctools dmg hfsplus ~/mac-cross/
 
-      - name: Import Zen Browser Lite patches + l10n
+      - name: Import Drowse patches + l10n
         env:
           SURFER_COMPAT: ${{ matrix.arch }}
           SURFER_PLATFORM: darwin
@@ -371,7 +371,7 @@ jobs:
             ls -la "$SEARCH_DIR" || true
             exit 1
           fi
-          cp "$DMG_FILE" "out-mac/zen-lite-macos-${{ matrix.arch }}.dmg"
+          cp "$DMG_FILE" "out-mac/drowse-macos-${{ matrix.arch }}.dmg"
           cp scripts/launchers/install-macos.sh out-mac/
           if [[ -d "dist/update" ]]; then
             cp -a "dist/update" "out-mac/update"
@@ -486,7 +486,7 @@ jobs:
             exit 1
           fi
           EXT="${TAR_FILE##*.tar.}"
-          cp "$TAR_FILE" "out-linux/zen-lite-linux-x86_64.tar.${EXT}"
+          cp "$TAR_FILE" "out-linux/drowse-linux-x86_64.tar.${EXT}"
           cp scripts/launchers/install-linux.sh out-linux/
           ls -lh out-linux/
 
@@ -512,7 +512,7 @@ jobs:
       - name: Upload Linux artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: zen-lite-linux-x86_64
+          name: drowse-linux-x86_64
           path: out-linux/
           retention-days: 14
 
@@ -542,7 +542,7 @@ jobs:
       - name: Download Windows artifacts
         uses: actions/download-artifact@v4
         with:
-          name: zen-lite-windows-x86_64
+          name: drowse-windows-x86_64
           path: win-art
 
       - name: Verify installer PE header, portable headless launch & shortcuts
@@ -550,7 +550,7 @@ jobs:
         run: |
           $ErrorActionPreference = "Stop"
 
-          $inst = Get-Item "win-art\zen-lite-win-x86_64-installer.exe"
+          $inst = Get-Item "win-art\drowse-win-x86_64-installer.exe"
           if ($inst.Length -le 50MB) {
             throw "Installer unexpectedly small: $($inst.Length) bytes"
           }
@@ -561,7 +561,7 @@ jobs:
           Write-Host "Installer verified: $($inst.Name) ($([math]::Round($inst.Length / 1MB, 1)) MiB, PE MZ OK)"
 
           New-Item -ItemType Directory -Force -Path "C:\zen-smoke\app", "C:\zen-smoke\prof" | Out-Null
-          Expand-Archive -Path "win-art\zen-lite-win-x86_64-portable.zip" -DestinationPath "C:\zen-smoke\app" -Force
+          Expand-Archive -Path "win-art\drowse-win-x86_64-portable.zip" -DestinationPath "C:\zen-smoke\app" -Force
 
           $zenExe = (Get-ChildItem -Path "C:\zen-smoke\app" -Filter "zen.exe" -Recurse | Select-Object -First 1).FullName
           if (-not $zenExe -or -not (Test-Path -LiteralPath $zenExe)) {
@@ -569,7 +569,7 @@ jobs:
           }
           Write-Host "Located binary: $zenExe"
 
-          Set-Content -Path "C:\zen-smoke\smoke.html" -Value "<!doctype html><html><body><h1>Zen Lite Windows Smoke</h1></body></html>" -Encoding UTF8
+          Set-Content -Path "C:\zen-smoke\smoke.html" -Value "<!doctype html><html><body><h1>Drowse Windows Smoke</h1></body></html>" -Encoding UTF8
           $env:MOZ_HEADLESS = "1"
           $proc = Start-Process -FilePath $zenExe `
             -ArgumentList @("--headless", "--no-remote", "--profile", "C:\zen-smoke\prof", "--screenshot", "C:\zen-smoke\smoke.png", "file:///C:/zen-smoke/smoke.html") `
@@ -594,12 +594,12 @@ jobs:
           Write-Host "Headless PNG screenshot verified: $($png.Length) bytes"
 
           & (Resolve-Path "win-art\install-windows.ps1").Path -ZenExe $zenExe
-          $installedLauncher = Join-Path $env:LOCALAPPDATA "Zen Browser Lite\zen-lite.ps1"
+          $installedLauncher = Join-Path $env:LOCALAPPDATA "Drowse\drowse.ps1"
           if (-not (Test-Path -LiteralPath $installedLauncher)) {
             throw "Missing installed launcher: $installedLauncher"
           }
-          $programsLnk = Join-Path ([Environment]::GetFolderPath("Programs")) "Zen Browser Lite.lnk"
-          $desktopLnk = Join-Path ([Environment]::GetFolderPath("Desktop")) "Zen Browser Lite.lnk"
+          $programsLnk = Join-Path ([Environment]::GetFolderPath("Programs")) "Drowse.lnk"
+          $desktopLnk = Join-Path ([Environment]::GetFolderPath("Desktop")) "Drowse.lnk"
           if (-not (Test-Path -LiteralPath $programsLnk) -or -not (Test-Path -LiteralPath $desktopLnk)) {
             throw "Missing created Windows shortcuts"
           }
@@ -623,7 +623,7 @@ jobs:
           set -euo pipefail
 
           for ARCH in aarch64 x86_64; do
-            DMG_IN="raw-macos-${ARCH}/zen-lite-macos-${ARCH}.dmg"
+            DMG_IN="raw-macos-${ARCH}/drowse-macos-${ARCH}.dmg"
             test -s "$DMG_IN"
 
             rm -rf /tmp/dmg-mount "/tmp/stage-${ARCH}" "/tmp/dmg-src-${ARCH}"
@@ -658,7 +658,7 @@ jobs:
 
             if [[ "$ARCH" == "aarch64" ]]; then
               "$BIN_PATH" --version
-              printf '<!doctype html><html><body><h1>Zen Lite macOS Smoke</h1></body></html>\n' > /tmp/smoke.html
+              printf '<!doctype html><html><body><h1>Drowse macOS Smoke</h1></body></html>\n' > /tmp/smoke.html
               rm -rf /tmp/zen-prof /tmp/smoke.png
               mkdir -p /tmp/zen-prof
               MOZ_HEADLESS=1 "$BIN_PATH" --headless --no-remote --profile /tmp/zen-prof --screenshot /tmp/smoke.png "file:///tmp/smoke.html"
@@ -668,16 +668,16 @@ jobs:
           print(f"macOS arm64 headless PNG verified: {len(data)} bytes")
           '
               bash "raw-macos-aarch64/install-macos.sh" "/tmp/stage-aarch64/${APP_NAME}"
-              "$HOME/Applications/Zen Browser Lite.app/Contents/MacOS/zen-lite" --version
+              "$HOME/Applications/Drowse Launcher.app/Contents/MacOS/drowse" --version
             fi
 
             ditto "/tmp/stage-${ARCH}/${APP_NAME}" "/tmp/dmg-src-${ARCH}/${APP_NAME}"
             ln -s /Applications "/tmp/dmg-src-${ARCH}/Applications"
-            hdiutil create -volname "Zen Browser Lite" \
+            hdiutil create -volname "Drowse" \
               -srcfolder "/tmp/dmg-src-${ARCH}" \
               -ov -format UDZO \
-              "out-mac-${ARCH}/zen-lite-macos-${ARCH}.dmg"
-            ls -lh "out-mac-${ARCH}/zen-lite-macos-${ARCH}.dmg"
+              "out-mac-${ARCH}/drowse-macos-${ARCH}.dmg"
+            ls -lh "out-mac-${ARCH}/drowse-macos-${ARCH}.dmg"
 
             if [[ "$ARCH" == "aarch64" ]]; then
               cp "raw-macos-aarch64/install-macos.sh" "out-mac-${ARCH}/"
@@ -694,14 +694,14 @@ jobs:
       - name: Upload verified macOS aarch64 artifact
         uses: actions/upload-artifact@v4
         with:
-          name: zen-lite-macos-aarch64
+          name: drowse-macos-aarch64
           path: out-mac-aarch64/
           retention-days: 14
 
       - name: Upload verified macOS x86_64 artifact
         uses: actions/upload-artifact@v4
         with:
-          name: zen-lite-macos-x86_64
+          name: drowse-macos-x86_64
           path: out-mac-x86_64/
           retention-days: 14
 
@@ -731,7 +731,7 @@ jobs:
       - name: Download Linux artifacts
         uses: actions/download-artifact@v4
         with:
-          name: zen-lite-linux-x86_64
+          name: drowse-linux-x86_64
           path: linux-art
 
       - name: Install runtime deps & verify headless launch + omni.ja + launcher
@@ -743,7 +743,7 @@ jobs:
 
           rm -rf /tmp/zen-smoke
           mkdir -p /tmp/zen-smoke/app /tmp/zen-smoke/prof
-          tar -xf linux-art/zen-lite-linux-x86_64.tar.xz -C /tmp/zen-smoke/app
+          tar -xf linux-art/drowse-linux-x86_64.tar.xz -C /tmp/zen-smoke/app
           ZEN_BIN=$(find /tmp/zen-smoke/app -type f -name 'zen' -executable | head -n 1 || true)
           if [[ -z "${ZEN_BIN:-}" || ! -x "$ZEN_BIN" ]]; then
             echo "Executable zen binary not found inside tar.xz" >&2
@@ -751,7 +751,7 @@ jobs:
           fi
           "$ZEN_BIN" --version
 
-          printf '<!doctype html><html><body><h1>Zen Lite Linux Smoke</h1></body></html>\n' > /tmp/zen-smoke/smoke.html
+          printf '<!doctype html><html><body><h1>Drowse Linux Smoke</h1></body></html>\n' > /tmp/zen-smoke/smoke.html
           timeout 120 env MOZ_HEADLESS=1 "$ZEN_BIN" --headless --no-remote --profile /tmp/zen-smoke/prof --screenshot /tmp/zen-smoke/smoke.png "file:///tmp/zen-smoke/smoke.html"
           python3 -c '
           data = open("/tmp/zen-smoke/smoke.png", "rb").read()
@@ -767,7 +767,7 @@ jobs:
           fi
 
           bash linux-art/install-linux.sh "$ZEN_BIN"
-          "$HOME/.local/bin/zen-lite" --version
+          "$HOME/.local/bin/drowse" --version
 
   publish-release:
     name: Publish GitHub Release
@@ -792,7 +792,7 @@ jobs:
       - name: Download built artifacts
         uses: actions/download-artifact@v4
         with:
-          pattern: zen-lite-*
+          pattern: drowse-*
           path: release-files
 
       - name: Download MAR staging & signing tools
@@ -897,8 +897,8 @@ jobs:
         run: |
           set -euo pipefail
           gh release create "$TAG" flat-release/* \
-            --title "Zen Browser Lite $TAG" \
-            --notes "Cross-platform Zen Browser Lite build with authentic Zen UI, expanded 6-module zero-dep Rust core (zen_lite_core + tokens-rs), live Services.zen XPIDL tab unloader & cross-platform process memory metrics, signed MAR auto-updates, ad-hoc codesigned macOS DMGs, and native headless launch verification on Windows 11, Apple Silicon macOS, and Linux." \
+            --title "Drowse $TAG" \
+            --notes "Cross-platform Drowse build with authentic Zen UI, expanded 6-module zero-dep Rust core (zen_lite_core + tokens-rs), live Services.zen XPIDL tab unloader & cross-platform process memory metrics, signed MAR auto-updates, ad-hoc codesigned macOS DMGs, and native headless launch verification on Windows 11, Apple Silicon macOS, and Linux." \
             --repo "${{ github.repository }}"
 
       - name: Deploy update.xml manifests to zen-updates.nexguard.duckdns.org

@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Sık Sorulanlar — Zen Browser Lite</title>
-  <meta name="description" content="Zen Browser Lite hakkında sık sorulan sorular: normal Zen farkları, Rust çekirdeği, sekme uyutma güvenliği, güncellemeler ve imzasız paket notları." />
-  <link rel="icon" type="image/svg+xml" href="assets/zen-logo.svg" />
+  <title>Sık Sorulanlar — Drowse</title>
+  <meta name="description" content="Drowse hakkında sık sorulan sorular: normal Zen farkları, Rust çekirdeği, sekme uyutma güvenliği, güncellemeler ve imzasız paket notları." />
+  <link rel="icon" type="image/svg+xml" href="assets/drowse-logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <script>
     try {
-      const saved = localStorage.getItem("zen-lite-theme");
+      const saved = localStorage.getItem("drowse-theme");
       const pref = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", saved || pref);
     } catch {}
@@ -22,8 +22,8 @@
   <header class="site-header">
     <div class="container nav-row">
       <a class="brand" href="./">
-        <img src="assets/zen-logo.svg" alt="Zen Browser logosu" width="28" height="28" />
-        <span>Zen Browser <span class="brand-lite">Lite</span></span>
+        <img src="assets/drowse-logo.svg" alt="Drowse logosu" width="28" height="28" />
+        <span>Drowse</span>
       </a>
       <nav class="nav-links" aria-label="Ana menü">
         <a href="ozellikler.html">Özellikler</a>
@@ -32,7 +32,7 @@
         <a href="sss.html" aria-current="page">Sık sorulanlar</a>
       </nav>
       <div class="nav-actions">
-        <a class="nav-desktop-only btn btn-secondary btn-sm" href="https://github.com/omerdeb/zen-browser-lite" target="_blank" rel="noopener">GitHub</a>
+        <a class="nav-desktop-only btn btn-secondary btn-sm" href="https://github.com/omerdeb/drowse" target="_blank" rel="noopener">GitHub</a>
         <button id="theme-toggle" class="icon-btn" type="button" aria-label="Tema değiştir" title="Tema değiştir">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -55,7 +55,7 @@
         <a href="sss.html" aria-current="page">Sık sorulanlar</a>
       </div>
       <div class="mobile-drawer-actions">
-        <a class="btn btn-secondary btn-sm" href="https://github.com/omerdeb/zen-browser-lite" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-secondary btn-sm" href="https://github.com/omerdeb/drowse" target="_blank" rel="noopener">GitHub</a>
         <a class="btn btn-primary btn-sm" href="kurulum.html">İndir →</a>
       </div>
     </div>
@@ -79,9 +79,15 @@
       <div class="container" style="max-width:840px;">
         <div class="faq-list">
           <details class="faq-item" open>
+            <summary>Zen Browser Lite'a ne oldu?</summary>
+            <div class="faq-body">
+              <p>Aynı proje, yeni ad. "Zen" adı ve logosu Zen Browser ekibine ait; resmî bir ürünle karışmasın diye Aralık 2026'da kendi adımıza ve logomuza geçtik. Eski profilin olduğu gibi kullanılmaya devam eder.</p>
+            </div>
+          </details>
+          <details class="faq-item" open>
             <summary>Normal Zen Browser'dan tam olarak neyi farklı?</summary>
             <div class="faq-body">
-              <p>Arayüz, çalışma alanları, sekmeler, eklentiler ve Firefox 162 Gecko web uyumluluğu birebir normal Zen ile aynıdır.</p>
+              <p>Arayüz, çalışma alanları, sekmeler, eklentiler ve Firefox 162 Gecko web uyumluluğu normal Zen ile aynı kod tabanından gelir; ad, logo ve ikonlar Drowse’a aittir.</p>
               <p>Farklı olan iki şey vardır: (1) Sıcak Zen modülleri (Boosts Oklab filtresi, 4 yuvalı vurgu önbelleği, HSL vurgu matematiği, Compact mod imleç sınır kontrolü, <code>tokens-rs</code> / <code>scripts-rs</code> N-API derleyicileri ve sekme uyutma karar mantığı + süreç-ağacı bellek ölçümü) bağımlılıksız Rust’a taşındı ve (2) varsayılan düşük bellek profili (<code>webIsolated=1</code>, sıkı önbellek tavanları, <code>650 / 1000 MB</code> RAM bütçesi, en fazla <code>4</code> canlı sekme ve 5 dakikalık güvenli sekme uyutma) açık gelir.</p>
             </div>
           </details>
@@ -89,7 +95,7 @@
           <details class="faq-item">
             <summary>Kurulum mevcut Zen Browser profilimi veya ayarlarımı bozar mı?</summary>
             <div class="faq-body">
-              <p>Hayır. Depodaki platform başlatıcıları (<code>install-windows.ps1</code>, <code>install-macos.sh</code>, <code>install-linux.sh</code>) her zaman <code>MOZ_APP_REMOTINGNAME=zen-lite</code> ve ayrı bir profil klasörü ayarlar; KDE/Linux masaüstünde görev çubuğunda dahi normal Zen ile karışmaz.</p>
+              <p>Hayır. Depodaki platform başlatıcıları (<code>install-windows.ps1</code>, <code>install-macos.sh</code>, <code>install-linux.sh</code>) her zaman <code>MOZ_APP_REMOTINGNAME=drowse</code> ve ayrı bir profil klasörü ayarlar; KDE/Linux masaüstünde görev çubuğunda dahi normal Zen ile karışmaz.</p>
             </div>
           </details>
 
@@ -124,7 +130,7 @@
           <details class="faq-item">
             <summary>Güncellemeler nasıl geliyor? Çerezlerim veya açık oturumlarım silinir mi?</summary>
             <div class="faq-body">
-              <p>Hayır — profilin ve oturumların uygulama dosyalarından ayrı saklandığı için çerezlerin ve eklentilerin korunur. Yeni Lite derlemeleri kendi güncelleme sunucumuza (<code>zen-updates.nexguard.duckdns.org</code>) bağlıdır ve 4096-bit RSA anahtarıyla imzalanmış GitHub Releases <code>.mar</code> paketlerini uygulama içinden otomatik indirir (<code>app.update.background.enabled: false</code> ile boşta servis çalıştırmadan). Upstream Zen güncelleme çıkardığında ise otomatik takip iş akışı 12 saatte bir kontrol ederek yeni sürümü senkronize etmeye hazırlar.</p>
+              <p>Hayır — profilin ve oturumların uygulama dosyalarından ayrı saklandığı için çerezlerin ve eklentilerin korunur. Yeni Drowse derlemeleri kendi güncelleme sunucumuza (<code>zen-updates.nexguard.duckdns.org</code>) bağlıdır ve 4096-bit RSA anahtarıyla imzalanmış GitHub Releases <code>.mar</code> paketlerini uygulama içinden otomatik indirir (<code>app.update.background.enabled: false</code> ile boşta servis çalıştırmadan). Upstream Zen güncelleme çıkardığında ise otomatik takip iş akışı 12 saatte bir kontrol ederek yeni sürümü senkronize etmeye hazırlar.</p>
             </div>
           </details>
 
@@ -151,10 +157,10 @@
       <div class="footer-grid">
         <div class="footer-col">
           <div class="brand" style="margin-bottom:10px;">
-            <img src="assets/zen-logo.svg" alt="Zen logosu" width="24" height="24" />
-            <span>Zen Browser <span class="brand-lite">Lite</span></span>
+            <img src="assets/drowse-logo.svg" alt="Drowse logosu" width="24" height="24" />
+            <span>Drowse</span>
           </div>
-          <p style="margin:0;">Zen Browser’ın resmî olmayan, açık kaynaklı ve sıfır telemetrili düşük bellek sürümü.</p>
+          <p style="margin:0;">Zen Browser tabanlı, bağımsız, açık kaynaklı ve sıfır telemetrili düşük bellekli tarayıcı.</p>
         </div>
         <div class="footer-col">
           <h4>Sayfalar</h4>
@@ -169,10 +175,10 @@
         <div class="footer-col">
           <h4>Depo &amp; Derlemeler</h4>
           <ul>
-            <li><a href="https://github.com/omerdeb/zen-browser-lite" target="_blank" rel="noopener">GitHub Deposu</a></li>
-            <li><a data-release-link href="https://github.com/omerdeb/zen-browser-lite/releases/latest" target="_blank" rel="noopener">Sürüm Paketleri</a></li>
-            <li><a href="https://github.com/omerdeb/zen-browser-lite/actions/workflows/zen-lite-ci.yml" target="_blank" rel="noopener">CI Durumu</a></li>
-            <li><a href="https://github.com/omerdeb/zen-browser-lite/tree/archive/zen-browser-lite-v1" target="_blank" rel="noopener">Arşiv v1 Dalı</a></li>
+            <li><a href="https://github.com/omerdeb/drowse" target="_blank" rel="noopener">GitHub Deposu</a></li>
+            <li><a data-release-link href="https://github.com/omerdeb/drowse/releases/latest" target="_blank" rel="noopener">Sürüm Paketleri</a></li>
+            <li><a href="https://github.com/omerdeb/drowse/actions/workflows/zen-lite-ci.yml" target="_blank" rel="noopener">CI Durumu</a></li>
+            <li><a href="https://github.com/omerdeb/drowse/tree/archive/zen-browser-lite-v1" target="_blank" rel="noopener">Arşiv v1 Dalı</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -180,13 +186,11 @@
           <ul>
             <li><a href="https://zen-browser.app/" target="_blank" rel="noopener">Resmî Zen Browser</a></li>
             <li><a href="https://github.com/zen-browser/desktop" target="_blank" rel="noopener">zen-browser/desktop</a></li>
-            <li><a href="https://github.com/zen-browser/branding-archive" target="_blank" rel="noopener">branding-archive</a></li>
-            <li><a href="assets/ZEN-LOGO-NOTICE.txt">Logo Lisans Notu</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-legal">
-        <span>Kod: <a href="https://github.com/omerdeb/zen-browser-lite/blob/main/LICENSE" target="_blank" rel="noopener">MPL-2.0</a> · Özgün Zen logosu: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.tr" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>.</span>
+        <span>Kod: <a href="https://github.com/omerdeb/drowse/blob/main/LICENSE" target="_blank" rel="noopener">MPL-2.0</a>.</span>
         <span>Zen Browser ekibiyle resmî bağı yoktur.</span>
       </div>
     </div>

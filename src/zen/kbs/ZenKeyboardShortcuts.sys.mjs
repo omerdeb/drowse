@@ -16,7 +16,7 @@ ChromeUtils.defineESModuleGetters(lazy, {
 ChromeUtils.defineLazyGetter(
   lazy,
   "l10n",
-  () => new Localization(["browser/preferences/zen-preferences.ftl"])
+  () => new Localization(["branding/brand.ftl", "browser/preferences/zen-preferences.ftl"])
 );
 
 ChromeUtils.defineLazyGetter(

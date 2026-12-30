@@ -1,4 +1,4 @@
-name: Zen Lite CI
+name: Drowse CI
 
 on:
   push:
@@ -63,7 +63,7 @@ jobs:
             bash -n "$script"
           done
 
-      - name: Run Zen Lite Node & cross-platform tests
+      - name: Run Drowse Node & cross-platform tests
         run: node --test scripts/tests/zen_lite_unloader.test.mjs scripts/tests/zen_lite_tokens.test.mjs scripts/tests/zen_lite_cross_platform.test.mjs
 
       - name: Verify design tokens build

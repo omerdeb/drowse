@@ -15,6 +15,9 @@ if (-not $ZenExe) {
   $candidates = @(
     (Join-Path $PSScriptRoot "zen.exe"),
     (Join-Path (Split-Path -Parent $PSScriptRoot) "zen.exe"),
+    (Join-Path $env:ProgramFiles "Drowse\zen.exe"),
+    (Join-Path ${env:ProgramFiles(x86)} "Drowse\zen.exe"),
+    (Join-Path $env:LOCALAPPDATA "Drowse\zen.exe"),
     (Join-Path $env:ProgramFiles "Zen Browser\zen.exe"),
     (Join-Path ${env:ProgramFiles(x86)} "Zen Browser\zen.exe"),
     (Join-Path $env:LOCALAPPDATA "Zen Browser\zen.exe")
@@ -37,11 +40,16 @@ if ($BrowserArgs) {
   }
 }
 
-$env:MOZ_APP_REMOTINGNAME = "zen-lite"
+$env:MOZ_APP_REMOTINGNAME = "drowse"
 
 $forwardArgs = @()
 if (-not $hasProfileArg) {
-  $profileDir = Join-Path $env:APPDATA "Zen Browser Lite\profile"
+  $profileDir = Join-Path $env:APPDATA "Drowse\profile"
+  # Drowse was called Zen Browser Lite before: keep using that profile if it is there.
+  $oldProfileDir = Join-Path $env:APPDATA "Zen Browser Lite\profile"
+  if (-not (Test-Path -LiteralPath $profileDir) -and (Test-Path -LiteralPath $oldProfileDir)) {
+    $profileDir = $oldProfileDir
+  }
   New-Item -ItemType Directory -Force -Path $profileDir | Out-Null
   $forwardArgs += @("--profile", $profileDir)
 }

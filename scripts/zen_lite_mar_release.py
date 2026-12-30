@@ -2,7 +2,7 @@
 # This Source Code Form is subject to the terms of the Mozilla Public
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
-"""Sign Zen Browser Lite MAR updates and build AUS update.xml manifests."""
+"""Sign Drowse MAR updates and build AUS update.xml manifests."""
 
 from __future__ import annotations
 
@@ -402,7 +402,7 @@ def process_release(
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--tag", required=True, help="GitHub Release tag (e.g. v1.25.2b-lite)")
-    parser.add_argument("--repo", default="omerdeb/zen-browser-lite", help="GitHub repository slug")
+    parser.add_argument("--repo", default="omerdeb/drowse", help="GitHub repository slug")
     parser.add_argument("--mar-dir", type=Path, required=True, help="Input directory per platform")
     parser.add_argument("--out-mar-dir", type=Path, required=True, help="Output directory for signed MARs")
     parser.add_argument("--out-site-dir", type=Path, required=True, help="Output directory for update.xml tree")
