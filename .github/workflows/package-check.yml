@@ -1,0 +1,125 @@
+name: Package check
+
+# Checks the packages a build run produced, before they are released.
+on:
+  push:
+    branches: ["check/**"]
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  BUILD_RUN: "52741340440"
+  OLDER_RUN: "52718473195"
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  measure:
+    name: Memory / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Get the browser
+        shell: bash
+        run: |
+          mkdir app; sys=linux; [ "$RUNNER_OS" = Windows ] && sys=windows
+          gh run download "$BUILD_RUN" -R "$GITHUB_REPOSITORY" -n "drowse-$sys-x86_64" -D pkg
+          if [ $sys = windows ]; then
+            7z x -y -oapp pkg/*installer.exe >/dev/null; pip install -q psutil; bin=$(find app -name zen.exe | head -1)
+          else
+            tar -xJf pkg/*.tar.xz -C app; bin=$(find app -name zen -type f | head -1)
+            sudo apt-get update -qq; sudo apt-get install -y -qq libgtk-3-0t64 libdbus-glib-1-2 libasound2t64 libxt6t64 >/dev/null
+          fi
+          test -n "$bin"; dir=$(dirname "$bin"); echo "BIN=$bin" >> "$GITHUB_ENV"
+          grep -E '^(Version|BuildID|SourceStamp|URL)=' "$dir/application.ini"
+          grep -qF 'URL=https://zen-updates.nexguard.duckdns.org/' "$dir/application.ini"
+          mkdir -p "$dir/distribution"; echo '{"policies":{"DisableAppUpdate":true}}' > "$dir/distribution/policies.json"
+      - name: Measure
+        shell: bash
+        run: python scripts/bench_memory_compare.py --binary "$BIN" --single built --repeat 3 --json-out result.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.os }}-built
+          path: result.json
+
+  # With updates on, the Windows build must not turn into Zen.
+  windows-stays:
+    name: Windows stays Drowse
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - shell: bash
+        run: |
+          gh run download "$BUILD_RUN" -R "$GITHUB_REPOSITORY" -n drowse-windows-x86_64 -D pkg
+          7z x -y -oapp pkg/*installer.exe >/dev/null; dir=$(dirname "$(find app -name zen.exe | head -1)")
+          show() { grep -E '^(Version|BuildID)=' "$dir/application.ini" | tr '\n' ' '; }
+          want=$(show); echo "STATE before: $want"
+          mkdir prof; echo 'user_pref("app.update.interval", 10); user_pref("app.update.timerFirstInterval", 5000); user_pref("app.update.timerMinimumDelay", 5); user_pref("zen.welcome-screen.seen", true);' > prof/user.js
+          for i in 1 2 3; do
+            "$dir/zen.exe" --headless --no-remote --profile "$(cygpath -w "$PWD/prof")" about:blank & sleep 100
+            taskkill //F //IM zen.exe >/dev/null 2>&1 || true; sleep 10
+            echo "STATE after run $i: $(show)"
+          done
+          test "$(show)" = "$want"
+
+  # The older build updates itself to the newer one with a signed package from a local server.
+  update-works:
+    name: Signed update applies (Linux)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update the older build
+        env:
+          ZEN_SIGNING_CERT_PEM_BASE64: ${{ secrets.ZEN_SIGNING_CERT_PEM_BASE64 }}
+          ZEN_SIGNING_PRIVATE_KEY_PEM_BASE64: ${{ secrets.ZEN_SIGNING_PRIVATE_KEY_PEM_BASE64 }}
+          ZEN_MAR_SIGNING_PASSWORD: ${{ secrets.ZEN_MAR_SIGNING_PASSWORD }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq; sudo apt-get install -y -qq libnss3-tools libgtk-3-0t64 libdbus-glib-1-2 libasound2t64 libxt6t64 >/dev/null
+          gh run download "$OLDER_RUN" -R "$GITHUB_REPOSITORY" -n drowse-linux-x86_64 -D old
+          gh run download "$BUILD_RUN" -R "$GITHUB_REPOSITORY" -n mar-staging-tools -D tools
+          gh run download "$BUILD_RUN" -R "$GITHUB_REPOSITORY" -n mar-staging-linux-x86_64 -D staging/linux-x86_64
+          chmod +x tools/signmar tools/mar
+          python3 scripts/zen_lite_mar_release.py --tag test --repo "$GITHUB_REPOSITORY" --mar-dir staging --out-mar-dir srv --out-site-dir srv --signmar tools/signmar --public-key build/signing/public_key.der
+          unset ZEN_SIGNING_CERT_PEM_BASE64 ZEN_SIGNING_PRIVATE_KEY_PEM_BASE64 ZEN_MAR_SIGNING_PASSWORD
+          xml=srv/updates/browser/Linux_x86_64-gcc3/release/update.xml
+          sed -i 's#URL="https://[^"]*/linux.mar"#URL="http://127.0.0.1:8099/linux.mar"#' "$xml"; cat "$xml"
+          (cd srv && python3 -m http.server 8099 --bind 127.0.0.1 > ../srv.log 2>&1) &
+          mkdir app prof; tar -xJf old/*.tar.xz -C app; dir=$(dirname "$(find app -name zen -type f | head -1)")
+          mkdir -p "$dir/distribution"
+          echo '{"policies":{"AppUpdateURL":"http://127.0.0.1:8099/updates/browser/Linux_x86_64-gcc3/release/update.xml"}}' > "$dir/distribution/policies.json"
+          echo 'user_pref("app.update.interval", 10); user_pref("app.update.timerFirstInterval", 5000); user_pref("app.update.timerMinimumDelay", 5); user_pref("app.update.log", true); user_pref("zen.welcome-screen.seen", true);' > prof/user.js
+          id() { grep -oP '^BuildID=\K.*' "$dir/application.ini"; }
+          want=$(grep -oP 'buildID="\K[^"]+' "$xml"); echo "STATE before: $(id), offered: $want"
+          for i in 1 2 3; do
+            timeout -k 5 75 "$dir/zen" --headless --no-remote --profile "$PWD/prof" about:blank >/dev/null 2>&1 || true; sleep 8
+            echo "STATE after run $i: $(id)"; [ "$(id)" = "$want" ] && break
+          done
+          cat srv.log | tail -5; find "$dir" prof ~/.cache -name 'last-update*.log' -exec tail -5 {} \; 2>/dev/null || true
+          test "$(id)" = "$want"; "$dir/zen" --version
+
+  # Runs the release workflow's own macOS step on the raw images.
+  macos:
+    name: macOS packaging step
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash
+        run: |
+          for a in aarch64 x86_64; do gh run download "$BUILD_RUN" -R "$GITHUB_REPOSITORY" -n raw-macos-$a -D raw-macos-$a; done
+          python3 -m venv v && v/bin/pip install -q pyyaml
+          v/bin/python -c "import yaml;print(next(s['run'] for s in yaml.safe_load(open('.github/workflows/zen-lite-release.yml'))['jobs']['verify-macos']['steps'] if 'repack' in s.get('name','')))" > step.sh
+          bash step.sh
