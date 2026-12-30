@@ -12,6 +12,7 @@ zen-settings-window-restart-note = Takes effect after restarting { -brand-short-
 zen-settings-window-pane-general = General
 zen-settings-window-pane-appearance = Appearance
 zen-settings-window-pane-tabs = Tabs
+zen-settings-window-pane-memory = Memory
 zen-settings-window-pane-containers = Containers
 zen-settings-window-pane-links = Links
 zen-settings-window-pane-search = Search
@@ -263,3 +264,39 @@ zen-settings-window-performance-header = Performance
 zen-settings-window-more-settings = More Settings…
 zen-settings-window-local-developer-mode = Local Developer Mode
 zen-settings-window-local-developer-mode-description = Show a developer toolbar above pages served from localhost.
+
+## Memory
+
+zen-settings-window-memory-now-header = Right Now
+zen-settings-window-memory-in-use = Memory { -brand-short-name } is using
+zen-settings-window-memory-tabs = { $awake } awake, { $asleep } asleep
+zen-settings-window-memory-sleep-now = Put Tabs to Sleep Now
+zen-settings-window-memory-sleep-header = Sleeping Tabs
+zen-settings-window-memory-enabled = Put idle tabs to sleep
+zen-settings-window-memory-enabled-description = A sleeping tab keeps its place and reloads when you open it.
+zen-settings-window-memory-after = Sleep after
+zen-settings-window-memory-live = Tabs kept awake in the background
+zen-settings-window-memory-live-description = Above this number, the tab you used longest ago goes to sleep first.
+zen-settings-window-memory-limit = Memory limit
+zen-settings-window-memory-limit-description = Tabs fall asleep sooner as { -brand-short-name } gets close to it.
+zen-settings-window-memory-awake-header = Never Put to Sleep
+zen-settings-window-memory-keep-typed = Tabs with text I typed
+zen-settings-window-memory-keep-pinned = Pinned tabs and Essentials
+zen-settings-window-memory-awake-note = The tab you are looking at, playing media, and screen sharing always stay awake.
+zen-settings-window-memory-megabytes =
+    { NUMBER($megabytes, useGrouping: "false") } MB
+    .label = { NUMBER($megabytes, useGrouping: "false") } MB
+zen-settings-window-memory-minutes =
+    .label = { $minutes ->
+        [one] { $minutes } minute
+       *[other] { $minutes } minutes
+    }
+zen-settings-window-memory-seconds =
+    .label = { $seconds } seconds
+zen-settings-window-memory-tabs-count =
+    .label = { $count ->
+        [one] { $count } tab
+       *[other] { $count } tabs
+    }
+zen-settings-window-memory-no-limit =
+    .label = No limit

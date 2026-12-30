@@ -1,0 +1,89 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+        <html:section id="zen-settings-pane-memory" class="zen-settings-pane" role="tabpanel" data-pane="memory" hidden="hidden">
+          <html:div class="zen-settings-group">
+            <html:h2 data-l10n-id="zen-settings-window-memory-now-header"/>
+            <html:div class="zen-settings-card">
+              <html:div class="zen-settings-row">
+                <html:span class="zen-settings-row-text" data-l10n-id="zen-settings-window-memory-in-use"/>
+                <html:span id="zen-settings-memory-in-use"/>
+              </html:div>
+              <html:div class="zen-settings-row">
+                <html:span id="zen-settings-memory-tabs" class="zen-settings-row-text"/>
+                <html:button class="zen-settings-button" data-action="sleep-tabs-now" data-l10n-id="zen-settings-window-memory-sleep-now"/>
+              </html:div>
+            </html:div>
+          </html:div>
+
+          <html:div class="zen-settings-group">
+            <html:h2 data-l10n-id="zen-settings-window-memory-sleep-header"/>
+            <html:div class="zen-settings-card">
+              <html:div class="zen-settings-row zen-settings-toggle-row">
+                <html:span class="zen-settings-row-text">
+                  <html:span data-l10n-id="zen-settings-window-memory-enabled"/>
+                  <html:span class="zen-settings-row-description" data-l10n-id="zen-settings-window-memory-enabled-description"/>
+                </html:span>
+                <html:moz-toggle class="zen-settings-toggle" data-pref="zenlite.unloader.enabled"/>
+              </html:div>
+              <html:div class="zen-settings-row" data-depends-on="zenlite.unloader.enabled">
+                <html:span id="zen-settings-memory-after-label" class="zen-settings-row-text" data-l10n-id="zen-settings-window-memory-after"/>
+                <menulist id="zen-settings-memory-after" aria-labelledby="zen-settings-memory-after-label">
+                  <menupopup>
+                    <menuitem value="60" data-l10n-id="zen-settings-window-memory-minutes" data-l10n-args='{"minutes":1}'/>
+                    <menuitem value="300" data-l10n-id="zen-settings-window-memory-minutes" data-l10n-args='{"minutes":5}'/>
+                    <menuitem value="900" data-l10n-id="zen-settings-window-memory-minutes" data-l10n-args='{"minutes":15}'/>
+                    <menuitem value="1800" data-l10n-id="zen-settings-window-memory-minutes" data-l10n-args='{"minutes":30}'/>
+                    <menuitem value="3600" data-l10n-id="zen-settings-window-memory-minutes" data-l10n-args='{"minutes":60}'/>
+                  </menupopup>
+                </menulist>
+              </html:div>
+              <html:div class="zen-settings-row" data-depends-on="zenlite.unloader.enabled">
+                <html:span class="zen-settings-row-text">
+                  <html:span id="zen-settings-memory-live-label" data-l10n-id="zen-settings-window-memory-live"/>
+                  <html:span class="zen-settings-row-description" data-l10n-id="zen-settings-window-memory-live-description"/>
+                </html:span>
+                <menulist id="zen-settings-memory-live" aria-labelledby="zen-settings-memory-live-label">
+                  <menupopup>
+                    <menuitem value="2" data-l10n-id="zen-settings-window-memory-tabs-count" data-l10n-args='{"count":2}'/>
+                    <menuitem value="4" data-l10n-id="zen-settings-window-memory-tabs-count" data-l10n-args='{"count":4}'/>
+                    <menuitem value="8" data-l10n-id="zen-settings-window-memory-tabs-count" data-l10n-args='{"count":8}'/>
+                    <menuitem value="16" data-l10n-id="zen-settings-window-memory-tabs-count" data-l10n-args='{"count":16}'/>
+                    <menuitem value="0" data-l10n-id="zen-settings-window-memory-no-limit"/>
+                  </menupopup>
+                </menulist>
+              </html:div>
+              <html:div class="zen-settings-row" data-depends-on="zenlite.unloader.enabled">
+                <html:span class="zen-settings-row-text">
+                  <html:span id="zen-settings-memory-limit-label" data-l10n-id="zen-settings-window-memory-limit"/>
+                  <html:span class="zen-settings-row-description" data-l10n-id="zen-settings-window-memory-limit-description"/>
+                </html:span>
+                <menulist id="zen-settings-memory-limit" aria-labelledby="zen-settings-memory-limit-label">
+                  <menupopup>
+                    <menuitem value="500" data-l10n-id="zen-settings-window-memory-megabytes" data-l10n-args='{"megabytes":500}'/>
+                    <menuitem value="1000" data-l10n-id="zen-settings-window-memory-megabytes" data-l10n-args='{"megabytes":1000}'/>
+                    <menuitem value="2000" data-l10n-id="zen-settings-window-memory-megabytes" data-l10n-args='{"megabytes":2000}'/>
+                    <menuitem value="4000" data-l10n-id="zen-settings-window-memory-megabytes" data-l10n-args='{"megabytes":4000}'/>
+                    <menuitem value="0" data-l10n-id="zen-settings-window-memory-no-limit"/>
+                  </menupopup>
+                </menulist>
+              </html:div>
+            </html:div>
+          </html:div>
+
+          <html:div class="zen-settings-group">
+            <html:h2 data-l10n-id="zen-settings-window-memory-awake-header"/>
+            <html:div class="zen-settings-card">
+              <html:div class="zen-settings-row zen-settings-toggle-row" data-depends-on="zenlite.unloader.enabled">
+                <html:span class="zen-settings-row-text" data-l10n-id="zen-settings-window-memory-keep-typed"/>
+                <html:moz-toggle class="zen-settings-toggle" data-pref="zenlite.unloader.keep-typed"/>
+              </html:div>
+              <html:div class="zen-settings-row zen-settings-toggle-row" data-depends-on="zenlite.unloader.enabled">
+                <html:span class="zen-settings-row-text" data-l10n-id="zen-settings-window-memory-keep-pinned"/>
+                <html:moz-toggle class="zen-settings-toggle" data-pref="zenlite.unloader.include-pinned" data-pref-on="false" data-pref-off="true"/>
+              </html:div>
+            </html:div>
+            <html:p class="zen-settings-note" data-l10n-id="zen-settings-window-memory-awake-note"/>
+          </html:div>
+        </html:section>

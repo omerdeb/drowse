@@ -11,6 +11,7 @@ zen-settings-window-restart-note = { -brand-short-name } yeniden başlatıldıkt
 zen-settings-window-pane-general = Genel
 zen-settings-window-pane-appearance = Görünüm
 zen-settings-window-pane-tabs = Sekmeler
+zen-settings-window-pane-memory = Bellek
 zen-settings-window-pane-containers = Kapsayıcılar
 zen-settings-window-pane-links = Bağlantılar
 zen-settings-window-pane-search = Arama
@@ -259,3 +260,33 @@ zen-settings-window-drag-from-content = Drag the window from the top of the page
 zen-settings-window-compact-flash-popup = Briefly show the toolbar when switching tabs in compact mode
 zen-settings-window-performance-header = Performance
 zen-settings-window-more-settings = More Settings…
+
+## Memory
+
+zen-settings-window-memory-now-header = Şu An
+zen-settings-window-memory-in-use = { -brand-short-name } şu kadar bellek kullanıyor
+zen-settings-window-memory-tabs = { $awake } uyanık, { $asleep } uyuyor
+zen-settings-window-memory-sleep-now = Sekmeleri Şimdi Uyut
+zen-settings-window-memory-sleep-header = Uyuyan Sekmeler
+zen-settings-window-memory-enabled = Boştaki sekmeleri uyut
+zen-settings-window-memory-enabled-description = Uyuyan sekme yerinde durur, açınca yeniden yüklenir.
+zen-settings-window-memory-after = Şu süreden sonra uyut
+zen-settings-window-memory-live = Arka planda uyanık kalan sekmeler
+zen-settings-window-memory-live-description = Bu sayı aşılınca en uzun süredir bakmadığın sekme önce uyur.
+zen-settings-window-memory-limit = Bellek sınırı
+zen-settings-window-memory-limit-description = { -brand-short-name } bu sınıra yaklaştıkça sekmeler daha çabuk uyur.
+zen-settings-window-memory-awake-header = Hiç Uyutma
+zen-settings-window-memory-keep-typed = İçine yazı yazdığım sekmeler
+zen-settings-window-memory-keep-pinned = Sabitlenen ve temel sekmeler
+zen-settings-window-memory-awake-note = Baktığın sekme, medya çalan ve ekran paylaşan sekmeler hep uyanık kalır.
+zen-settings-window-memory-megabytes =
+    { NUMBER($megabytes, useGrouping: "false") } MB
+    .label = { NUMBER($megabytes, useGrouping: "false") } MB
+zen-settings-window-memory-minutes =
+    .label = { $minutes } dakika
+zen-settings-window-memory-seconds =
+    .label = { $seconds } saniye
+zen-settings-window-memory-tabs-count =
+    .label = { $count } sekme
+zen-settings-window-memory-no-limit =
+    .label = Sınır yok

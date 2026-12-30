@@ -44,6 +44,7 @@ let stopped = false;
 let timer = null;
 let hasMinimized = false;
 let lastMinimizeAt = 0;
+let sweeping = null;
 
 export const TAB_FLAGS = {
   UNLOADED: 1 << 0,
@@ -332,14 +333,23 @@ function tabBelongsToWindow(tab, win, gBrowser) {
   return owner === win || Boolean(gBrowser && owner.gBrowser === gBrowser);
 }
 
-async function sweep() {
+function allTabs(win) {
+  return win.gZenWorkspaces?.allStoredTabs ?? win.gBrowser.tabs;
+}
+
+/**
+ * @param {boolean} [force] Unload every unprotected tab now, however recently
+ *   it was used and even while the timer is off.
+ */
+async function sweep(force = false) {
   if (stopped) {
     return;
   }
+  const isActive = () => force || prefBool("enabled", true);
   try {
-    if (prefBool("enabled", true)) {
+    if (isActive()) {
       const now = Date.now();
-      const baseAfterMs = idleThresholdMs();
+      const baseAfterMs = force ? 0 : idleThresholdMs();
       const includePinned = prefBool("include-pinned", false);
       const maxLiveTabs = prefInt("max-live-tabs", 4, 0);
       const minIdleMs = prefInt("min-idle-seconds", 30, 0) * 1000;
@@ -368,8 +378,7 @@ async function sweep() {
         if (!gBrowser || win.closed) {
           continue;
         }
-        const tabs = win.gZenWorkspaces?.allStoredTabs ?? gBrowser.tabs;
-        for (const tab of tabs) {
+        for (const tab of allTabs(win)) {
           if (!firstSeen.has(tab)) {
             firstSeen.set(tab, now);
           }
@@ -402,7 +411,7 @@ async function sweep() {
 
       let discardedCount = 0;
       for (const { win, gBrowser, tab, lastSeenAt } of candidates) {
-        if (stopped || win.closed || !prefBool("enabled", true)) {
+        if (stopped || win.closed || !isActive()) {
           break;
         }
         if (
@@ -440,7 +449,7 @@ async function sweep() {
           if (
             stopped ||
             win.closed ||
-            !prefBool("enabled", true) ||
+            !isActive() ||
             !tab.isConnected ||
             !tabBelongsToWindow(tab, win, gBrowser) ||
             tab.linkedBrowser !== browser ||
@@ -450,7 +459,7 @@ async function sweep() {
           }
           const nowAfter = Date.now();
           const currentIncludePinned = prefBool("include-pinned", false);
-          const currentBaseAfterMs = idleThresholdMs();
+          const currentBaseAfterMs = force ? 0 : idleThresholdMs();
           const currentEffectiveAfterMs = effectiveIdleThresholdMs(
             currentBaseAfterMs,
             totalKb,
@@ -493,7 +502,7 @@ async function sweep() {
         }
       }
 
-      if (!stopped && prefBool("enabled", true) && prefBool("minimize-memory", true)) {
+      if (!stopped && isActive() && prefBool("minimize-memory", true)) {
         const afterSweepNow = Date.now();
         const cooldownMs =
           prefInt("minimize-cooldown-seconds", 120, MIN_COOLDOWN_SECONDS) * 1000;
@@ -517,7 +526,20 @@ async function sweep() {
   } catch (e) {
     console.error("Drowse: unloader sweep failed", e);
   }
-  schedule();
+}
+
+/** Sweeps never overlap: a second one would act on the first one's tab counts. */
+async function runSweep(force = false) {
+  while (sweeping) {
+    await sweeping;
+  }
+  sweeping = sweep(force);
+  try {
+    await sweeping;
+  } finally {
+    sweeping = null;
+    schedule();
+  }
 }
 
 function schedule() {
@@ -526,7 +548,7 @@ function schedule() {
   }
   timer ??= Cc["@mozilla.org/timer;1"].createInstance(Ci.nsITimer);
   timer.initWithCallback(
-    sweep,
+    () => runSweep(),
     prefInt("check-seconds", 30, MIN_CHECK_SECONDS) * 1000,
     Ci.nsITimer.TYPE_ONE_SHOT
   );
@@ -560,4 +582,26 @@ export const ZenLiteTabUnloader = {
     return { pssKb: 0, rssKb: 0 };
   },
   getBrowserTreeMemoryKb,
+  /** Puts every unprotected background tab to sleep now. */
+  sleepNow() {
+    return runSweep(true);
+  },
+  /** @returns {{awake: number, asleep: number}} Real tabs over all windows. */
+  countTabs() {
+    const counts = { awake: 0, asleep: 0 };
+    const seen = new Set();
+    for (const win of Services.wm.getEnumerator("navigator:browser")) {
+      if (!win.gBrowser || win.closed) {
+        continue;
+      }
+      for (const tab of allTabs(win)) {
+        if (seen.has(tab) || tab.closing || tab.hasAttribute("zen-empty-tab")) {
+          continue;
+        }
+        seen.add(tab);
+        counts[tab.linkedPanel ? "awake" : "asleep"] += 1;
+      }
+    }
+    return counts;
+  },
 };

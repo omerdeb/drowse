@@ -400,3 +400,17 @@ test("keeps tabs awake while they hold text the user typed", async t => {
   await f.tick(1);
   assert.deepEqual(discarded().slice(2), ["discard:comment", "discard:frame"]);
 });
+
+test("sleepNow ignores idle time and the timer switch, but not the protections", async t => {
+  const f = await fixture(t);
+  f.prefs.set("zenlite.unloader.enabled", false);
+  f.add("fresh");
+  f.add("music", {}, ["soundplaying"]);
+  f.add("pinned", { pinned: true });
+  f.add("placeholder", {}, ["zen-empty-tab"]);
+  assert.deepEqual(f.ZenLiteTabUnloader.countTabs(), { awake: 3, asleep: 0 });
+  await f.ZenLiteTabUnloader.sleepNow();
+  assert.deepEqual(f.calls, ["flush:fresh", "discard:fresh"]);
+  assert.deepEqual(f.ZenLiteTabUnloader.countTabs(), { awake: 2, asleep: 1 });
+  assert.equal(f.hasTimer(), true);
+});

@@ -9,6 +9,7 @@ import { ZenSettingsContainers } from "./sections/ZenSettingsContainers.mjs";
 import { ZenSettingsGeneral } from "./sections/ZenSettingsGeneral.mjs";
 import { ZenSettingsLanguage } from "./sections/ZenSettingsLanguage.mjs";
 import { ZenSettingsLinks } from "./sections/ZenSettingsLinks.mjs";
+import { ZenSettingsMemory } from "./sections/ZenSettingsMemory.mjs";
 import { ZenSettingsSearch } from "./sections/ZenSettingsSearch.mjs";
 import { ZenSettingsShortcuts } from "./sections/ZenSettingsShortcuts.mjs";
 
@@ -127,6 +128,7 @@ class nsZenSettingsWindow {
     this.sections = {
       general: new ZenSettingsGeneral(this),
       appearance: new ZenSettingsAppearance(this),
+      memory: new ZenSettingsMemory(this),
       containers: new ZenSettingsContainers(this),
       links: new ZenSettingsLinks(this),
       search: new ZenSettingsSearch(this),
