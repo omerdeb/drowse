@@ -1,0 +1,61 @@
+name: Package check
+
+# Measures the packages a build run produced, before they are released.
+on:
+  push:
+    branches: ["check/**"]
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  BUILD_RUN: "52718473195"
+
+jobs:
+  measure:
+    name: ${{ matrix.os }} / ${{ matrix.app }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        app: [zen, built]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Get the browser
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir app pkg; sys=linux; [ "$RUNNER_OS" = Windows ] && sys=windows
+          if [ "${{ matrix.app }}" = zen ]; then
+            f=zen.linux-x86_64.tar.xz; [ $sys = windows ] && f=zen.installer.exe
+            curl -fsSL -o "pkg/$f" "https://github.com/zen-browser/desktop/releases/download/1.25.1b/$f"
+          else
+            gh run download "$BUILD_RUN" -R "$GITHUB_REPOSITORY" -n "drowse-$sys-x86_64" -D pkg
+          fi
+          if [ $sys = windows ]; then
+            7z x -y -oapp "$(ls pkg/*portable.zip pkg/zen.installer.exe 2>/dev/null | head -1)" >/dev/null; pip install -q psutil
+            bin=$(find app -name zen.exe | head -1)
+          else
+            tar -xJf pkg/*.tar.xz -C app
+            sudo apt-get update -qq; sudo apt-get install -y -qq libgtk-3-0t64 libdbus-glib-1-2 libasound2t64 libxt6t64 >/dev/null
+            bin=$(find app -name zen -type f | head -1)
+          fi
+          test -n "$bin"; dir=$(dirname "$bin"); echo "BIN=$bin" >> "$GITHUB_ENV"
+          grep -E '^(Version|BuildID|SourceStamp|URL)=' "$dir/application.ini"
+          mkdir -p "$dir/distribution"; echo '{"policies":{"DisableAppUpdate":true}}' > "$dir/distribution/policies.json"
+      - name: Measure
+        shell: bash
+        run: python scripts/bench_memory_compare.py --binary "$BIN" --single "${{ matrix.app }}" --repeat 3 --json-out result.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.os }}-${{ matrix.app }}
+          path: result.json
