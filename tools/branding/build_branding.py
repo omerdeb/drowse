@@ -199,8 +199,8 @@ def main():
     for channel, colours in TILES.items():
         build(channel, colours, args.font)
     site = resized(tile(TILES["release"]), 256)
-    for folder in ("docs/assets", "website/assets"):
-        site.save(ROOT / folder / "drowse-logo.png", optimize=True)
+    for path in ("docs/assets/drowse-logo.png", "website/logo.png"):
+        site.save(ROOT / path, optimize=True)
 
 
 if __name__ == "__main__":

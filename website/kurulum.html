@@ -1,253 +1,59 @@
 <!DOCTYPE html>
-<html lang="tr" data-theme="dark">
+<html lang="tr">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Kurulum &amp; İndir — Drowse (Windows, macOS, Linux)</title>
-  <meta name="description" content="Windows .exe ve taşınabilir .zip, macOS Apple Silicon / Intel .dmg ve Linux .tar.xz paketleri ile mevcut Zen'den izole kurulum yönergeleri." />
-  <link rel="icon" type="image/png" href="assets/drowse-logo.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <script>
-    try {
-      const saved = localStorage.getItem("drowse-theme");
-      const pref = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", saved || pref);
-    } catch {}
-  </script>
-  <link rel="stylesheet" href="style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurulum | Drowse</title>
+<meta name="description" content="Drowse’u Windows, macOS ve Linux’a kur. İndirme bağlantıları, SHA-256 özetleri ve ayrı profil betikleri.">
+<meta name="theme-color" content="#103f24">
+<link rel="canonical" href="https://drowse-browser.vercel.app/kurulum.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="tr_TR"><meta property="og:title" content="Kurulum | Drowse"><meta property="og:description" content="Drowse’u Windows, macOS ve Linux’a kur. İndirme bağlantıları, SHA-256 özetleri ve ayrı profil betikleri."><meta property="og:url" content="https://drowse-browser.vercel.app/kurulum.html"><meta property="og:image" content="https://drowse-browser.vercel.app/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="preload" href="yazi/gabarito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="yazi.css"><link rel="stylesheet" href="ana.css">
 </head>
-<body>
-  <header class="site-header">
-    <div class="container nav-row">
-      <a class="brand" href="./">
-        <img src="assets/drowse-logo.png" alt="Drowse logosu" width="28" height="28" />
-        <span>Drowse</span>
-      </a>
-      <nav class="nav-links" aria-label="Ana menü">
-        <a href="ozellikler.html">Özellikler</a>
-        <a href="olcum.html">Mimari &amp; Testler</a>
-        <a href="kurulum.html" aria-current="page">Kurulum</a>
-        <a href="sss.html">Sık sorulanlar</a>
-      </nav>
-      <div class="nav-actions">
-        <a class="nav-desktop-only btn btn-secondary btn-sm" href="https://github.com/omerdeb/drowse" target="_blank" rel="noopener">GitHub</a>
-        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Tema değiştir" title="Tema değiştir">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
-        </button>
-        <a class="nav-desktop-only btn btn-primary btn-sm" href="#paketler">İndir →</a>
-        <button id="nav-toggle" class="icon-btn mobile-toggle" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav-drawer">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M4 7h16M4 12h16M4 17h16"></path>
-          </svg>
-        </button>
-      </div>
-    </div>
-    <div id="nav-drawer" class="mobile-drawer">
-      <div class="mobile-drawer-links">
-        <a href="ozellikler.html">Özellikler</a>
-        <a href="olcum.html">Mimari &amp; Testler</a>
-        <a href="kurulum.html" aria-current="page">Kurulum</a>
-        <a href="sss.html">Sık sorulanlar</a>
-      </div>
-      <div class="mobile-drawer-actions">
-        <a class="btn btn-secondary btn-sm" href="https://github.com/omerdeb/drowse" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn btn-primary btn-sm" href="#paketler">İndir →</a>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero" style="padding-bottom:26px;">
-      <div class="container">
-        <span class="pill-badge">
-          <span class="dot-coral" aria-hidden="true"></span>
-          Sürüm: <code data-latest-tag>v1.25.1b-lite-202612070035</code> · İzole Profil + İmzalı MAR Güncelleme
-        </span>
-        <h1 class="hero-title">kurulum, <em>mevcut Zen’i bozmadan</em></h1>
-        <p class="hero-deck">
-          İster kurulum sihirbazıyla doğrudan indir, ister arşiv yanındaki başlatıcı betiklerle normal Zen kurulumundan ayrı bir profilde çalıştır. Yeni derlemeler kendi imzalı MAR sunucumuz (<code>zen-updates.nexguard.duckdns.org</code>) üzerinden otomatik güncellenir.
-        </p>
-      </div>
-    </section>
-
-    <section id="paketler" class="section" style="padding-top:16px;">
-      <div class="container">
-        <div class="download-grid">
-          <article class="dl-card" data-dl-os="windows">
-            <div class="dl-head">
-              <h3>Windows</h3>
-              <span class="dl-meta">x86_64</span>
-            </div>
-            <div class="dl-links">
-              <a class="dl-btn" data-asset-name="drowse-win-x86_64-installer.exe" href="https://github.com/omerdeb/drowse/releases/latest/download/drowse-win-x86_64-installer.exe">
-                <span>Kurulum (.exe)</span>
-                <span class="size">112.8 MiB</span>
-              </a>
-              <a class="dl-btn" data-asset-name="drowse-win-x86_64-portable.zip" href="https://github.com/omerdeb/drowse/releases/latest/download/drowse-win-x86_64-portable.zip">
-                <span>Taşınabilir (.zip)</span>
-                <span class="size">164.3 MiB</span>
-              </a>
-            </div>
-          </article>
-
-          <article class="dl-card" data-dl-os="macos">
-            <div class="dl-head">
-              <h3>macOS</h3>
-              <span class="dl-meta">ARM64 &amp; Intel</span>
-            </div>
-            <div class="dl-links">
-              <a class="dl-btn" data-asset-name="drowse-macos-aarch64.dmg" href="https://github.com/omerdeb/drowse/releases/latest/download/drowse-macos-aarch64.dmg">
-                <span>Apple Silicon (.dmg)</span>
-                <span class="size">157.8 MiB</span>
-              </a>
-              <a class="dl-btn" data-asset-name="drowse-macos-x86_64.dmg" href="https://github.com/omerdeb/drowse/releases/latest/download/drowse-macos-x86_64.dmg">
-                <span>Intel x64 (.dmg)</span>
-                <span class="size">170.6 MiB</span>
-              </a>
-            </div>
-          </article>
-
-          <article class="dl-card" data-dl-os="linux">
-            <div class="dl-head">
-              <h3>Linux</h3>
-              <span class="dl-meta">x86_64</span>
-            </div>
-            <div class="dl-links">
-              <a class="dl-btn" data-asset-name="drowse-linux-x86_64.tar.xz" href="https://github.com/omerdeb/drowse/releases/latest/download/drowse-linux-x86_64.tar.xz">
-                <span>Arşiv (.tar.xz)</span>
-                <span class="size">108.4 MiB</span>
-              </a>
-              <a class="dl-btn" data-asset-name="SHA256SUMS.txt" href="https://github.com/omerdeb/drowse/releases/latest/download/SHA256SUMS.txt">
-                <span>SHA256SUMS.txt</span>
-                <span class="size">810 B</span>
-              </a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="section-header">
-          <div class="kicker">Platform yönergeleri</div>
-          <h2 class="section-title">İzole başlatıcı ve doğrulama komutları</h2>
-        </div>
-
-        <div class="os-tabs" role="tablist" aria-label="Platform filtresi">
-          <button class="os-tab active" type="button" data-os-tab="all">Tümü</button>
-          <button class="os-tab" type="button" data-os-tab="windows">Windows</button>
-          <button class="os-tab" type="button" data-os-tab="macos">macOS</button>
-          <button class="os-tab" type="button" data-os-tab="linux">Linux</button>
-        </div>
-
-        <div class="grid-1">
-          <article id="windows" class="card" data-os-panel="windows">
-            <h3>Windows 10 / 11 (x86_64)</h3>
-            <p>
-              Standart kurulum için <code>drowse-win-x86_64-installer.exe</code> dosyasını çalıştır. Mevcut Zen kurulumundan tamamen izole bir profil ve masaüstü kısayolu oluşturmak için taşınabilir arşiv ile <a href="https://github.com/omerdeb/drowse/blob/main/scripts/launchers/install-windows.ps1" target="_blank" rel="noopener" style="text-decoration:underline;">install-windows.ps1</a> betiğini kullanabilirsin:
-            </p>
-            <div class="cmd-box">
-              <div class="cmd-bar">
-                <span class="cmd-label">PowerShell · İzole profil &amp; SHA-256 doğrulama</span>
-                <button class="copy-btn" type="button">Kopyala</button>
-              </div>
-              <pre><code>Invoke-WebRequest "https://raw.githubusercontent.com/omerdeb/drowse/main/scripts/launchers/drowse.ps1" -OutFile drowse.ps1
-Invoke-WebRequest "https://raw.githubusercontent.com/omerdeb/drowse/main/scripts/launchers/install-windows.ps1" -OutFile install-windows.ps1
-powershell -ExecutionPolicy Bypass -File .\install-windows.ps1 -ZenExe "C:\Yol\zen\zen.exe"</code></pre>
-            </div>
-            <div class="notice">
-              İmzasız açık kaynak derlemelerde ilk açılışta Windows SmartScreen uyarısı çıkabilir: <strong>Ek bilgi → Yine de çalıştır</strong> adımıyla açılır; indirdiğin dosyayı <code>Get-FileHash .\drowse-win-x86_64-installer.exe -Algorithm SHA256</code> ile <code>SHA256SUMS.txt</code> üzerinden doğrulayabilirsin.
-            </div>
-          </article>
-
-          <article id="macos" class="card" data-os-panel="macos">
-            <h3>macOS (Apple Silicon &amp; Intel)</h3>
-            <p>
-              İşlemcine göre <code>aarch64.dmg</code> veya <code>x86_64.dmg</code> disk kalıbını açıp uygulamayı Uygulamalar klasörüne sürükle. İzole profille ayrı paket sarmalayıcı (<code>~/Applications/Drowse Launcher.app</code>) kurmak için <a href="https://github.com/omerdeb/drowse/blob/main/scripts/launchers/install-macos.sh" target="_blank" rel="noopener" style="text-decoration:underline;">install-macos.sh</a> betiğini çalıştırabilirsin:
-            </p>
-            <div class="cmd-box">
-              <div class="cmd-bar">
-                <span class="cmd-label">macOS Terminal · İzole uygulama sarmalayıcı + Quarantine kaldırma</span>
-                <button class="copy-btn" type="button">Kopyala</button>
-              </div>
-              <pre><code>curl -fsSLO "https://raw.githubusercontent.com/omerdeb/drowse/main/scripts/launchers/install-macos.sh"
-bash install-macos.sh "/Applications/Drowse.app"
-xattr -dr com.apple.quarantine "/Applications/Drowse.app"</code></pre>
-            </div>
-            <div class="notice">
-              İmzasız CI paketlerinde macOS Gatekeeper ilk seferde onay isteyebilir. Uygulamaya <strong>Sağ tık → Aç</strong> yapabilir veya yukarıdaki <code>xattr</code> komutunu kullanabilirsin.
-            </div>
-          </article>
-
-          <article id="linux" class="card" data-os-panel="linux">
-            <h3>Linux (x86_64 · KDE Wayland / GNOME / X11)</h3>
-            <p>
-              Arşivi açtıktan sonra <a href="https://github.com/omerdeb/drowse/blob/main/scripts/launchers/install-linux.sh" target="_blank" rel="noopener" style="text-decoration:underline;">install-linux.sh</a> betiği <code>~/.local/bin/drowse</code> komutunu, ayrı masaüstü girdisini (<code>StartupWMClass=drowse</code>) ve <code>~/.local/share/drowse/profile</code> profilini oluşturur:
-            </p>
-            <div class="cmd-box">
-              <div class="cmd-bar">
-                <span class="cmd-label">Bash · İndir, SHA-256 kontrol et ve izole kur</span>
-                <button class="copy-btn" type="button">Kopyala</button>
-              </div>
-              <pre><code>tar -xf drowse-linux-x86_64.tar.xz
-curl -fsSLO "https://raw.githubusercontent.com/omerdeb/drowse/main/scripts/launchers/install-linux.sh"
-bash install-linux.sh ./zen/zen</code></pre>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-col">
-          <div class="brand" style="margin-bottom:10px;">
-            <img src="assets/drowse-logo.png" alt="Drowse logosu" width="24" height="24" />
-            <span>Drowse</span>
-          </div>
-          <p style="margin:0;">Zen Browser tabanlı, bağımsız, açık kaynaklı ve sıfır telemetrili düşük bellekli tarayıcı.</p>
-        </div>
-        <div class="footer-col">
-          <h4>Sayfalar</h4>
-          <ul>
-            <li><a href="./">Ana sayfa</a></li>
-            <li><a href="ozellikler.html">Özellikler &amp; Rust</a></li>
-            <li><a href="olcum.html">Mimari &amp; Testler</a></li>
-            <li><a href="kurulum.html">Kurulum &amp; Paketler</a></li>
-            <li><a href="sss.html">Sık sorulanlar</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Başlatıcı Betikleri</h4>
-          <ul>
-            <li><a href="https://github.com/omerdeb/drowse/blob/main/scripts/launchers/install-windows.ps1" target="_blank" rel="noopener">install-windows.ps1</a></li>
-            <li><a href="https://github.com/omerdeb/drowse/blob/main/scripts/launchers/drowse.ps1" target="_blank" rel="noopener">drowse.ps1</a></li>
-            <li><a href="https://github.com/omerdeb/drowse/blob/main/scripts/launchers/install-macos.sh" target="_blank" rel="noopener">install-macos.sh</a></li>
-            <li><a href="https://github.com/omerdeb/drowse/blob/main/scripts/launchers/install-linux.sh" target="_blank" rel="noopener">install-linux.sh</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Zen &amp; Lisans</h4>
-          <ul>
-            <li><a href="https://zen-browser.app/" target="_blank" rel="noopener">Resmî Zen Browser</a></li>
-            <li><a href="https://github.com/zen-browser/desktop" target="_blank" rel="noopener">zen-browser/desktop</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-legal">
-        <span>Kod: <a href="https://github.com/omerdeb/drowse/blob/main/LICENSE" target="_blank" rel="noopener">MPL-2.0</a>.</span>
-        <span>Zen Browser ekibiyle resmî bağı yoktur.</span>
-      </div>
-    </div>
-  </footer>
-  <script src="site.js" defer></script>
+<body class="gece-sayfa">
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header id="ust">
+  <a class="marka" href="./"><img src="logo.png" alt="" width="38" height="38">Drowse</a>
+  <nav aria-label="Ana menü"><a href="ozellikler.html">Özellikler</a><a href="olcum.html">Ölçüm</a><a href="kurulum.html" aria-current="page">Kurulum</a><a href="sss.html">Sorular</a></nav>
+  <a class="git" href="https://github.com/omerdeb/drowse">GitHub</a>
+  <details class="menu"><summary>Menü</summary><div><a href="ozellikler.html">Özellikler</a><a href="olcum.html">Ölçüm</a><a href="kurulum.html" aria-current="page">Kurulum</a><a href="sss.html">Sorular</a><a href="https://github.com/omerdeb/drowse">GitHub</a></div></details>
+</header>
+<main id="icerik">
+<section class="kapak kapak-fare">
+  <img class="yedek" src="uyuyan.webp" alt="Yeşil zeminde uyuyan büyük kil fındık faresi">
+  <canvas data-sahne="fare" aria-hidden="true"></canvas>
+  <div class="genis"><h1>Sistemini seç</h1><p class="alt">Üçü de ücretsiz. İndirdiğin dosyanın adı şimdilik <b>zen-lite</b> ile başlar ve uygulama eski adıyla, Zen Browser Lite olarak kurulur. Drowse adı ve logosu bir sonraki sürümle gelecek.</p>
+  <div class="dugmeler"><a class="dugme acik" href="#windows">Windows</a><a class="dugme acik" href="#macos">macOS</a><a class="dugme acik" href="#linux">Linux</a></div></div>
+</section>
+<section class="sistem" id="windows"><div class="genis iki"><h2>Windows</h2><div class="metin">
+  <div class="paketler"><a class="paket" href="https://github.com/omerdeb/drowse/releases/download/v1.25.1b-lite-202612070035/zen-lite-win-x86_64-installer.exe"><b>Kurulum dosyası</b><span>112 MB, .exe</span></a><a class="paket" href="https://github.com/omerdeb/drowse/releases/download/v1.25.1b-lite-202612070035/zen-lite-win-x86_64-portable.zip"><b>Taşınabilir</b><span>164 MB, .zip</span></a></div>
+  <p>Kurulum dosyasını aç ve adımları izle. Windows “bilgisayarınızı korudu” derse <b>Ek bilgi</b>, sonra <b>Yine de çalıştır</b> de. Bunu gösteriyor, çünkü paketlerimiz ücretli bir sertifikayla imzalı değil.</p>
+  <h3>Zen’inden ayrı profilde kur</h3><p>Taşınabilir sürümü bir klasöre çıkar, PowerShell’i o klasörün yanında aç:</p>
+  <div class="komut"><pre tabindex="0"><code>Invoke-WebRequest "https://github.com/omerdeb/drowse/releases/download/v1.25.1b-lite-202612070035/zen-lite.ps1" -OutFile zen-lite.ps1
+Invoke-WebRequest "https://github.com/omerdeb/drowse/releases/download/v1.25.1b-lite-202612070035/install-windows.ps1" -OutFile install-windows.ps1
+powershell -ExecutionPolicy Bypass -File .\install-windows.ps1 -ZenExe "C:\Yol\zen\zen.exe"</code></pre><button type="button" class="kopya">Kopyala</button></div>
+</div></div></section>
+<section class="sistem" id="macos"><div class="genis iki"><h2>macOS</h2><div class="metin">
+  <div class="paketler"><a class="paket" href="https://github.com/omerdeb/drowse/releases/download/v1.25.1b-lite-202612070035/zen-lite-macos-aarch64.dmg"><b>Apple Silicon</b><span>157 MB, .dmg</span></a><a class="paket" href="https://github.com/omerdeb/drowse/releases/download/v1.25.1b-lite-202612070035/zen-lite-macos-x86_64.dmg"><b>Intel</b><span>170 MB, .dmg</span></a></div>
+  <p>Dosyayı aç, uygulamayı Uygulamalar klasörüne sürükle. macOS ilk açılışta engellerse <b>Sistem Ayarları</b>, <b>Gizlilik ve Güvenlik</b> bölümünden <b>Yine de Aç</b> de. Paketler Apple tarafından onaylı değil, bu yüzden soruyor.</p>
+</div></div></section>
+<section class="sistem" id="linux"><div class="genis iki"><h2>Linux</h2><div class="metin">
+  <div class="paketler"><a class="paket" href="https://github.com/omerdeb/drowse/releases/download/v1.25.1b-lite-202612070035/zen-lite-linux-x86_64.tar.xz"><b>Arşiv</b><span>108 MB, .tar.xz</span></a></div>
+  <p>Arşivi indirdiğin klasörde şunları çalıştır. Betik ayrı bir profil, menü kısayolu ve <code>zen-lite</code> komutunu ekler:</p>
+  <div class="komut"><pre tabindex="0"><code>tar -xf zen-lite-linux-x86_64.tar.xz
+curl -fsSLO "https://github.com/omerdeb/drowse/releases/download/v1.25.1b-lite-202612070035/install-linux.sh"
+bash install-linux.sh ./zen/zen</code></pre><button type="button" class="kopya">Kopyala</button></div>
+  <p>Klasörü silme ya da taşıma, kısayol onu kullanır. Çalıştırmadan önce <a href="https://github.com/omerdeb/drowse/releases/download/v1.25.1b-lite-202612070035/install-linux.sh">betiği okuyabilirsin</a>.</p>
+</div></div></section>
+<section class="sistem" id="dogrula"><div class="genis iki"><h2>Dosyayı doğrula</h2><div class="metin">
+  <p>İndirdiğin dosyanın SHA-256 özetini hesapla, <a href="https://github.com/omerdeb/drowse/releases/download/v1.25.1b-lite-202612070035/SHA256SUMS.txt">yayımladığımız listeyle</a> karşılaştır.</p>
+  <div class="komut"><pre tabindex="0"><code>sha256sum zen-lite-linux-x86_64.tar.xz</code></pre><button type="button" class="kopya">Kopyala</button></div>
+  <p>Windows’ta <code>Get-FileHash</code>, macOS’ta <code>shasum -a 256</code> aynı işi yapar. Yeni sürümler uygulamanın içinden, imzalı güncelleme olarak gelir.</p>
+</div></div></section>
+</main>
+<footer class="alt-bilgi"><div class="genis"><a class="marka" href="./"><img src="logo.png" alt="" width="38" height="38">Drowse</a><p>Zen Browser tabanlı bağımsız bir proje. Zen Browser ya da Mozilla ile resmî bağı yoktur. Kod MPL-2.0 lisanslıdır.</p><nav aria-label="Alt menü"><a href="ozellikler.html">Özellikler</a><a href="olcum.html">Ölçüm</a><a href="kurulum.html">Kurulum</a><a href="sss.html">Sorular</a><a href="https://github.com/omerdeb/drowse">Kaynak kodu</a></nav></div></footer>
+<script type="module" src="sayfa.js"></script>
 </body>
 </html>

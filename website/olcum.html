@@ -1,279 +1,63 @@
 <!DOCTYPE html>
-<html lang="tr" data-theme="dark">
+<html lang="tr">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Mimari &amp; Testler — Drowse Doğrulama Sonuçları</title>
-  <meta name="description" content="Drowse için 31 zen_lite_core Rust testi, 6 scripts-rs testi, 22 Gecko GTest, 18 Node testi ve 16 sekmeli Linux PSS+SwapPss bellek karşılaştırma sonuçları." />
-  <link rel="icon" type="image/png" href="assets/drowse-logo.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <script>
-    try {
-      const saved = localStorage.getItem("drowse-theme");
-      const pref = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", saved || pref);
-    } catch {}
-  </script>
-  <link rel="stylesheet" href="style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ölçüm | Drowse</title>
+<meta name="description" content="16 sekmede Zen Browser ve Drowse bellek karşılaştırması, yöntemi ve kendi bilgisayarında tekrarlama komutu.">
+<meta name="theme-color" content="#23140d">
+<link rel="canonical" href="https://drowse-browser.vercel.app/olcum.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="tr_TR"><meta property="og:title" content="Ölçüm | Drowse"><meta property="og:description" content="16 sekmede Zen Browser ve Drowse bellek karşılaştırması, yöntemi ve kendi bilgisayarında tekrarlama komutu."><meta property="og:url" content="https://drowse-browser.vercel.app/olcum.html"><meta property="og:image" content="https://drowse-browser.vercel.app/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="preload" href="yazi/gabarito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="yazi.css"><link rel="stylesheet" href="ana.css">
 </head>
-<body>
-  <header class="site-header">
-    <div class="container nav-row">
-      <a class="brand" href="./">
-        <img src="assets/drowse-logo.png" alt="Drowse logosu" width="28" height="28" />
-        <span>Drowse</span>
-      </a>
-      <nav class="nav-links" aria-label="Ana menü">
-        <a href="ozellikler.html">Özellikler</a>
-        <a href="olcum.html" aria-current="page">Mimari &amp; Testler</a>
-        <a href="kurulum.html">Kurulum</a>
-        <a href="sss.html">Sık sorulanlar</a>
-      </nav>
-      <div class="nav-actions">
-        <a class="nav-desktop-only btn btn-secondary btn-sm" href="https://github.com/omerdeb/drowse" target="_blank" rel="noopener">GitHub</a>
-        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Tema değiştir" title="Tema değiştir">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
-        </button>
-        <a class="nav-desktop-only btn btn-primary btn-sm" href="kurulum.html">İndir →</a>
-        <button id="nav-toggle" class="icon-btn mobile-toggle" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav-drawer">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M4 7h16M4 12h16M4 17h16"></path>
-          </svg>
-        </button>
-      </div>
-    </div>
-    <div id="nav-drawer" class="mobile-drawer">
-      <div class="mobile-drawer-links">
-        <a href="ozellikler.html">Özellikler</a>
-        <a href="olcum.html" aria-current="page">Mimari &amp; Testler</a>
-        <a href="kurulum.html">Kurulum</a>
-        <a href="sss.html">Sık sorulanlar</a>
-      </div>
-      <div class="mobile-drawer-actions">
-        <a class="btn btn-secondary btn-sm" href="https://github.com/omerdeb/drowse" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn btn-primary btn-sm" href="kurulum.html">İndir →</a>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero" style="padding-bottom:26px;">
-      <div class="container">
-        <span class="pill-badge">
-          <span class="dot-coral" aria-hidden="true"></span>
-          Doğrulanmış CI &amp; Yerel Test Çıktıları
-        </span>
-        <h1 class="hero-title">rakamlar <em>testlerden</em> gelir</h1>
-        <p class="hero-deck">
-          Depodaki tüm Rust, C++ FFI ve JS katmanları ücretsiz GitHub Actions üzerinde her push sonrası Linux, Windows ve macOS'ta otomatik test edilir.
-        </p>
-      </div>
-    </section>
-
-    <section class="section" style="padding-top:14px;">
-      <div class="container">
-        <div class="grid-3">
-          <article class="card">
-            <div class="stat-value accent num">31 + 6</div>
-            <h3>Rust Çekirdek &amp; Scripts</h3>
-            <p>
-              <code>zen_lite_core</code> (<code>31/31</code>) sıfır <code>clippy -D warnings</code> uyarısıyla geçer; ek olarak <code>rust/scripts-rs</code> (<code>6/6</code>) N-API derleyicisi doğrulanır.
-            </p>
-          </article>
-          <article class="card">
-            <div class="stat-value num">-43.7% RSS</div>
-            <h3>16 Sekmeli Bellek Kıyaslaması</h3>
-            <p>
-              Tek pencerede 16 ayrı Fission sitesinde T=95s sonrasında Stock Zen <code>958.4 MiB</code> → Drowse <code>707.0 MiB</code> <code>PSS+SwapPss</code> (<code>-26.2%</code> toplam, süreç sayısı <code>26 → 13</code>).
-            </p>
-          </article>
-          <article class="card">
-            <div class="stat-value num">22 + 18 + 1</div>
-            <h3>FFI GTest · Node · MAR</h3>
-            <p>
-              <code>22/22</code> Gecko <code>libxul</code> GTest, <code>18/18</code> Node testi (Win/macOS/Linux) ve <code>1/1</code> imzalı MAR manifest doğrulaması.
-            </p>
-          </article>
-        </div>
-
-        <div class="notice" style="margin-top:22px;">
-          <strong>Gerçekçi bellek notu:</strong> Motor ve arayüz normal Zen / Firefox 162 ile aynı olduğundan boşta tek sekmeli başlangıç belleği normal Zen’e yakındır. T=95s ölçümü daha 5 dakikalık (<code>300 sn</code>) tam zamanlı uyutma dolmadan <code>max-live-tabs=4</code> LRU taramasıyla bile süreçleri yarıya (<code>26 → 13</code>) düşürür; 5 dakika sonrasında kalan arka plan sekmeleri de uyutulur. (Eski v1 betikleri <code>archive/zen-browser-lite-v1</code> dalındadır.)
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="section-header">
-          <div class="kicker">Tekrarlanabilir Linux ölçümü</div>
-          <h2 class="section-title">Stock Zen vs Drowse bellek karşılaştırması</h2>
-          <p class="section-lead">
-            <code>scripts/bench_memory_compare.py</code> tarafından tek pencerede 16 ayrı yerel <code>127.0.0.1..16</code> Fission kaynağında (<code>8 MiB</code> JS yükü + ~2.000 DOM + SVG/Canvas) başsız Linux oturumlarında swap dahil <code>/proc/&lt;pid&gt;/smaps_rollup</code> (<code>PSS + SwapPss</code>) üzerinden doğrudan ölçüldü.
-          </p>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Anlık Görüntü (16 Fission sitesi, 8 MiB/sekme, headless)</th>
-                <th>Stock Zen Varsayılanları</th>
-                <th>Drowse Varsayılanları</th>
-                <th>Fark</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><code>T=25s</code> yüklü (<code>PSS+SwapPss</code> / RSS / süreç)</td>
-                <td class="num">1135.0 MiB (1014.0+120.9) / 3188.9 MiB (26)</td>
-                <td class="num">1102.6 MiB (1075.0+27.7) / 3028.0 MiB (24)</td>
-                <td class="num"><strong>-2.9% toplam</strong> (-5.0% RSS)</td>
-              </tr>
-              <tr>
-                <td><code>T=95s</code> boşta + uyutucu taraması (<code>PSS+SwapPss</code> / RSS / süreç)</td>
-                <td class="num">958.4 MiB (740.5+217.9) / 2898.3 MiB (26)</td>
-                <td class="num">707.0 MiB (681.5+25.5) / 1631.1 MiB (13)</td>
-                <td class="num"><strong>-26.2% toplam</strong> (-43.7% RSS, <code>26 → 13</code> süreç)</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="section-header">
-          <div class="kicker">Test matrisi</div>
-          <h2 class="section-title">Yürütülen doğrulama paketleri</h2>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Test Paketi</th>
-                <th>Kapsam</th>
-                <th>Sonuç</th>
-                <th>Konum / İş Akışı</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><code>zen_lite_core</code> (<code>cargo test --offline --locked</code>)</td>
-                <td>Renk filtresi, 4 yuvalı cache, HSL vurgu, mouse sınırları, smaps_rollup ve 14 unloader bayrağı + bütçe politikaları</td>
-                <td class="num">31 / 31</td>
-                <td><a href="https://github.com/omerdeb/drowse/tree/main/src/zen/rust/zen_lite_core" target="_blank" rel="noopener"><code>zen_lite_core</code></a></td>
-              </tr>
-              <tr>
-                <td><code>rust/scripts-rs</code> (<code>cargo test</code>)</td>
-                <td>Tokens Studio N-API ayrıştırıcı ve 19/19 JS parity kapısı</td>
-                <td class="num">6 / 6</td>
-                <td><a href="https://github.com/omerdeb/drowse/tree/main/rust/scripts-rs" target="_blank" rel="noopener"><code>rust/scripts-rs</code></a></td>
-              </tr>
-              <tr>
-                <td><code>./mach gtest "Zen*"</code></td>
-                <td>Gecko <code>libxul</code> ile <code>zen_lite_core</code> FFI bağlantısı</td>
-                <td class="num">22 / 22</td>
-                <td><a href="https://github.com/omerdeb/drowse/tree/main/src/zen/boosts/gtest" target="_blank" rel="noopener"><code>src/zen/boosts/gtest</code></a></td>
-              </tr>
-              <tr>
-                <td><code>node --test scripts/tests/zen_lite_*.test.mjs</code></td>
-                <td>Sekme uyutucu, <code>Services.zen</code> bit eşlemesi, N-API köprüleri, self-hosted updater &amp; platform kontrolleri</td>
-                <td class="num">18 / 18</td>
-                <td><a href="https://github.com/omerdeb/drowse/tree/main/scripts/tests" target="_blank" rel="noopener"><code>scripts/tests</code></a></td>
-              </tr>
-              <tr>
-                <td><code>test_zen_lite_mar_release.py</code> (<code>unittest</code>)</td>
-                <td>Çoklu platform MAR imzalama doğrulaması, <code>update.xml</code> üretimi ve hash bütünlüğü kontrolü</td>
-                <td class="num">1 / 1</td>
-                <td><a href="https://github.com/omerdeb/drowse/blob/main/scripts/tests/test_zen_lite_mar_release.py" target="_blank" rel="noopener"><code>test_zen_lite_mar_release.py</code></a></td>
-              </tr>
-              <tr>
-                <td><code>tokens-rs</code> doğrulama seti</td>
-                <td>JS ile Rust N-API tasarım token çıktılarının birebir eşliği</td>
-                <td class="num">203 / 203</td>
-                <td><a href="https://github.com/omerdeb/drowse/tree/main/rust/tokens-rs" target="_blank" rel="noopener"><code>rust/tokens-rs</code></a></td>
-              </tr>
-              <tr>
-                <td><code>zen-lite-ci.yml</code> (GitHub Actions)</td>
-                <td><code>ubuntu-latest</code>, <code>windows-latest</code>, <code>macos-latest</code> + 5 Rust hedefi</td>
-                <td class="num">4 / 4 Yeşil</td>
-                <td><a href="https://github.com/omerdeb/drowse/actions/workflows/zen-lite-ci.yml" target="_blank" rel="noopener">CI Akışı →</a></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="section-header">
-          <div class="kicker">Kendin doğrula</div>
-          <h2 class="section-title">Kendi bilgisayarında tek komutla test et</h2>
-        </div>
-        <div class="cmd-box">
-          <div class="cmd-bar">
-            <span class="cmd-label">Rust + Clippy + Node + Python + Bellek Benchmark</span>
-            <button class="copy-btn" type="button">Kopyala</button>
-          </div>
-          <pre><code>cargo test --manifest-path src/zen/rust/zen_lite_core/Cargo.toml --offline --locked &amp;&amp; \
-cargo clippy --manifest-path src/zen/rust/zen_lite_core/Cargo.toml --offline --locked --all-targets -- -D warnings &amp;&amp; \
-node --test scripts/tests/zen_lite_*.test.mjs &amp;&amp; \
-python3 -m unittest discover -s scripts/tests -p "test_*.py" -v &amp;&amp; \
-python3 scripts/bench_memory_compare.py --binary &lt;zen&gt; --tabs 16 --tab-mb 8 --loaded-at 25 --idle-at 95</code></pre>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-col">
-          <div class="brand" style="margin-bottom:10px;">
-            <img src="assets/drowse-logo.png" alt="Drowse logosu" width="24" height="24" />
-            <span>Drowse</span>
-          </div>
-          <p style="margin:0;">Zen Browser tabanlı, bağımsız, açık kaynaklı ve sıfır telemetrili düşük bellekli tarayıcı.</p>
-        </div>
-        <div class="footer-col">
-          <h4>Sayfalar</h4>
-          <ul>
-            <li><a href="./">Ana sayfa</a></li>
-            <li><a href="ozellikler.html">Özellikler &amp; Rust</a></li>
-            <li><a href="olcum.html">Mimari &amp; Testler</a></li>
-            <li><a href="kurulum.html">Kurulum &amp; Paketler</a></li>
-            <li><a href="sss.html">Sık sorulanlar</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Depo &amp; Derlemeler</h4>
-          <ul>
-            <li><a href="https://github.com/omerdeb/drowse" target="_blank" rel="noopener">GitHub Deposu</a></li>
-            <li><a data-release-link href="https://github.com/omerdeb/drowse/releases/latest" target="_blank" rel="noopener">Sürüm Paketleri</a></li>
-            <li><a href="https://github.com/omerdeb/drowse/actions/workflows/zen-lite-ci.yml" target="_blank" rel="noopener">CI Durumu</a></li>
-            <li><a href="https://github.com/omerdeb/drowse/actions/workflows/zen-lite-release.yml" target="_blank" rel="noopener">Release İş Akışı</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Zen &amp; Lisans</h4>
-          <ul>
-            <li><a href="https://zen-browser.app/" target="_blank" rel="noopener">Resmî Zen Browser</a></li>
-            <li><a href="https://github.com/zen-browser/desktop" target="_blank" rel="noopener">zen-browser/desktop</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-legal">
-        <span>Kod: <a href="https://github.com/omerdeb/drowse/blob/main/LICENSE" target="_blank" rel="noopener">MPL-2.0</a>.</span>
-        <span>Zen Browser ekibiyle resmî bağı yoktur.</span>
-      </div>
-    </div>
-  </footer>
-  <script src="site.js" defer></script>
+<body class="dip-sayfa">
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header id="ust">
+  <a class="marka" href="./"><img src="logo.png" alt="" width="38" height="38">Drowse</a>
+  <nav aria-label="Ana menü"><a href="ozellikler.html">Özellikler</a><a href="olcum.html" aria-current="page">Ölçüm</a><a href="kurulum.html">Kurulum</a><a href="sss.html">Sorular</a></nav>
+  <a class="git" href="https://github.com/omerdeb/drowse">GitHub</a>
+  <details class="menu"><summary>Menü</summary><div><a href="ozellikler.html">Özellikler</a><a href="olcum.html" aria-current="page">Ölçüm</a><a href="kurulum.html">Kurulum</a><a href="sss.html">Sorular</a><a href="https://github.com/omerdeb/drowse">GitHub</a></div></details>
+</header>
+<main id="icerik">
+<section class="toprak kapak-yazi"><div class="genis">
+  <h1 class="dev">958’den 707’ye</h1>
+  <p class="alt">16 sekme açıkken tarayıcının kullandığı bellek, MiB olarak. İlk sayı Zen Browser, ikincisi Drowse.</p>
+</div></section>
+<section class="toprak"><div class="genis bitisik">
+  <h2 class="orta">Sekmeler yeni açılmışken fark yok gibi</h2>
+  <div class="cubuklar" data-cubuk><div class="cubuk" style="--p:1"><span>Zen Browser</span><i></i><b>1135 MiB</b></div><div class="cubuk biz" style="--p:.9715"><span>Drowse</span><i></i><b>1103 MiB</b></div></div>
+  <p class="dip">25. saniye, bütün sekmeler yüklü. Fark %2,9.</p>
+  <h2 class="orta ara">Sekmeler uyuyunca açılıyor</h2>
+  <div class="cubuklar" data-cubuk><div class="cubuk" style="--p:.8444"><span>Zen Browser</span><i></i><b>958 MiB</b></div><div class="cubuk biz" style="--p:.6229"><span>Drowse</span><i></i><b>707 MiB</b></div></div>
+  <p class="dip">95. saniye, sekmeler boşta. Fark %26,2. Dört grafik çubuğu da aynı ölçekte.</p>
+</div></section>
+<section class="toprak acikca"><div class="genis">
+  <h2 class="orta">Bütün sayılar</h2>
+  <div class="kaydir" tabindex="0" role="region" aria-label="Ölçüm sonuçları"><table class="sayili"><thead><tr><th>Ölçüm</th><th>Zen Browser</th><th>Drowse</th><th>Fark</th></tr></thead><tbody>
+  <tr><td>25. saniye, bellek (PSS + takas)</td><td>1135,0 MiB</td><td>1102,6 MiB</td><td>-%2,9</td></tr>
+  <tr><td>25. saniye, RSS</td><td>3188,9 MiB</td><td>3028,0 MiB</td><td>-%5,0</td></tr>
+  <tr><td>25. saniye, süreç sayısı</td><td>26</td><td>24</td><td>-2</td></tr>
+  <tr><td>95. saniye, bellek (PSS + takas)</td><td>958,4 MiB</td><td>707,0 MiB</td><td>-%26,2</td></tr>
+  <tr><td>95. saniye, RSS</td><td>2898,3 MiB</td><td>1631,1 MiB</td><td>-%43,7</td></tr>
+  <tr><td>95. saniye, süreç sayısı</td><td>26</td><td>13</td><td>-13</td></tr>
+  </tbody></table></div>
+</div></section>
+<section class="toprak"><div class="genis iki">
+  <h2>Nasıl ölçtük</h2>
+  <div class="metin"><p>Linux’ta, tek pencerede, 16 ayrı yerel test sayfasıyla. Her sayfada 8 MiB’lık veri, yaklaşık 2000 öğe ve çizimler vardı. Tarayıcılar ekransız modda, temiz profille ve kendi varsayılan ayarlarıyla açıldı.</p>
+  <p>Bunlar gerçek siteler değil, her seferinde aynı sonucu versin diye hazırlanmış sayfalar. Senin sonucun açtığın sitelere göre değişir. Tek sekmeyle fark neredeyse yoktur, çünkü motor aynıdır.</p>
+  <p>95 saniye, beş dakikalık süre dolmadan önceki andır. Buradaki kazanç dört sekme sınırından ve küçük önbelleklerden geliyor.</p></div>
+</div></section>
+<section class="toprak acikca"><div class="genis">
+  <h2 class="orta">Kendin dene</h2>
+  <p class="alt">Depoyu indir, iki tarayıcıyı da bu komutla ölç. Yalnız Linux’ta çalışır.</p>
+  <div class="komut"><pre tabindex="0"><code>python3 scripts/bench_memory_compare.py --binary &lt;tarayıcı yolu&gt; --tabs 16 --tab-mb 8 --loaded-at 25 --idle-at 95</code></pre><button type="button" class="kopya">Kopyala</button></div>
+  <p class="dip"><a href="https://github.com/omerdeb/drowse/blob/main/scripts/bench_memory_compare.py">Ölçüm betiği</a> · <a href="https://github.com/omerdeb/drowse/actions/workflows/zen-lite-ci.yml">Linux, Windows ve macOS testleri</a></p>
+</div></section>
+</main>
+<footer class="alt-bilgi"><div class="genis"><a class="marka" href="./"><img src="logo.png" alt="" width="38" height="38">Drowse</a><p>Zen Browser tabanlı bağımsız bir proje. Zen Browser ya da Mozilla ile resmî bağı yoktur. Kod MPL-2.0 lisanslıdır.</p><nav aria-label="Alt menü"><a href="ozellikler.html">Özellikler</a><a href="olcum.html">Ölçüm</a><a href="kurulum.html">Kurulum</a><a href="sss.html">Sorular</a><a href="https://github.com/omerdeb/drowse">Kaynak kodu</a></nav></div></footer>
+<script type="module" src="sayfa.js"></script>
 </body>
 </html>
