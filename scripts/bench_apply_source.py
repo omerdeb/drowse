@@ -26,11 +26,17 @@ PLATFORM = "XP_WIN" if sys.platform == "win32" else "XP_LINUX"
 
 def replace_module(omni: Path) -> None:
     with tempfile.TemporaryDirectory() as tmp:
-        # Python's zipfile can't open Mozilla's optimized jar layout; unzip warns and exits 1 or 2.
-        code = subprocess.run(["unzip", "-q", "-o", str(omni), "-d", tmp], capture_output=True).returncode
+        # Python's zipfile can't open Mozilla's optimized jar layout; these unpack it and
+        # exit 1 or 2 for the warning.
+        command = (
+            ["unzip", "-q", "-o", str(omni), "-d", tmp]
+            if shutil.which("unzip")
+            else ["7z", "x", "-y", "-tzip", f"-o{tmp}", str(omni)]
+        )
+        result = subprocess.run(command, capture_output=True, text=True)
         target = Path(tmp) / MODULE
-        if code > 2 or not target.is_file():
-            raise SystemExit(f"could not unpack {MODULE} from {omni} (unzip exit {code})")
+        if result.returncode > 2 or not target.is_file():
+            raise SystemExit(f"could not unpack {MODULE} from {omni}: {result.stdout[-800:]}{result.stderr[-800:]}")
         shutil.copyfile(ROOT / "src/zen/tabs/ZenLiteTabUnloader.sys.mjs", target)
         with zipfile.ZipFile(omni, "w", zipfile.ZIP_STORED) as jar:
             for path in sorted(Path(tmp).rglob("*")):
